@@ -5,332 +5,348 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kagenoire | Jasa Website Profesional</title>
 <link rel="icon" href="https://github.com/Kagenoire.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #07070a;
-    --surface: #0f0f14;
-    --surface2: #16161e;
-    --border: #1e1e28;
-    --text: #ececec;
-    --muted: #5a5a72;
-    --soft: #9898b0;
-    --accent: #f97316;
-    --accent2: #06b6d4;
-    --accent3: #43e8b4;
-    --grad: linear-gradient(135deg, #f97316, #dc2626);
+    --bg: #fafafa;
+    --ink: #17171a;
+    --card: #ffffff;
+    --muted: #63636e;
+    --line: #d8d8dc;
+    --pink: #ff4f8f;
+    --yellow: #ffd23f;
+    --blue: #4c6fff;
+    --green: #1fb779;
+    --orange: #ff7a3d;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body { font-family: 'Segoe UI', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(rgba(0,0,0,.09) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ink);
+    line-height: 1.6;
+  }
 
-  /* NOISE */
-  body::before { content: ''; position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E"); pointer-events: none; z-index: 0; opacity: .4; }
+  mark { background: var(--yellow); color: var(--ink); padding: 2px 8px; box-decoration-break: clone; -webkit-box-decoration-break: clone; font-weight: 800; }
+  mark.m-pink { background: var(--pink); color: #fff; }
+
+  .tag { display: inline-flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px; letter-spacing: .3px; padding: 5px 12px; border-radius: 100px; white-space: nowrap; }
+  .tag-ink { background: var(--ink); color: #fff; }
+  .tag-yellow { background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); }
+  .tag-pink { background: var(--pink); color: #fff; }
+  .tag-blue { background: var(--blue); color: #fff; }
+  .tag-green { background: var(--green); color: #fff; }
+  .tag-orange { background: var(--orange); color: #fff; }
+  .tag-outline { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
 
   /* NAV */
-  nav { position: sticky; top: 0; z-index: 100; padding: 18px 60px; display: flex; justify-content: space-between; align-items: center; background: rgba(7,7,10,.88); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); }
-  .nav-logo { font-weight: 800; font-size: 18px; letter-spacing: -.5px; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-  .nav-links { display: flex; gap: 32px; align-items: center; }
-  .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
-  .nav-links a:hover { color: var(--text); }
-  .nav-cta { background: var(--accent); color: white !important; padding: 10px 22px; border-radius: 10px; font-weight: 700 !important; font-size: 13px !important; transition: opacity .2s !important; }
-  .nav-cta:hover { opacity: .85; }
+  nav { position: sticky; top: 0; z-index: 100; padding: 0 60px; height: 60px; display: flex; justify-content: space-between; align-items: center; background: rgba(250,250,250,.92); backdrop-filter: blur(10px); border-bottom: 2px solid var(--ink); }
+  .nav-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 19px; color: var(--ink); display: inline-flex; align-items: center; gap: 8px; }
+  .nav-logo .sq { width: 14px; height: 14px; background: var(--pink); border-radius: 3px; }
+  .nav-links { display: flex; gap: 24px; align-items: center; }
+  .nav-links a:not(.nav-cta) { color: var(--muted); text-decoration: none; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: .4px; transition: color .2s; }
+  .nav-links a:not(.nav-cta):hover { color: var(--ink); }
+  .nav-cta { background: var(--pink); color: white !important; text-decoration: none; padding: 9px 20px; border-radius: 100px; font-weight: 700; font-size: 12px; font-family: 'JetBrains Mono', monospace; border: 2px solid var(--ink); box-shadow: 3px 3px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+  .nav-cta:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
+
+  /* FRAME */
+  .frame { max-width: 1100px; margin: 40px auto; border: 2.5px solid var(--ink); border-radius: 18px; position: relative; background: var(--card); padding-top: 44px; padding-bottom: 30px; }
+  .frame-tag-tl, .frame-tag-tr { position: absolute; top: -14px; }
+  .frame-tag-tl { left: 24px; } .frame-tag-tr { right: 24px; }
+  .frame-foot { display: flex; justify-content: space-between; align-items: center; padding: 20px 32px 0; margin-top: 24px; border-top: 2px solid var(--line); }
+  .frame-foot span { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+  .star-deco { position: absolute; color: var(--pink); }
 
   /* HERO */
-  .hero { position: relative; min-height: 90vh; display: flex; align-items: center; padding: 0 60px; overflow: hidden; }
-  .hero-bg { position: absolute; inset: 0; pointer-events: none; }
-  .blob { position: absolute; border-radius: 50%; filter: blur(120px); opacity: .1; }
-  .blob-1 { width: 600px; height: 600px; background: var(--accent); top: -200px; right: -100px; animation: drift 8s ease-in-out infinite; }
-  .blob-2 { width: 400px; height: 400px; background: var(--accent2); bottom: -100px; left: -100px; animation: drift 10s ease-in-out infinite reverse; }
-  @keyframes drift { 0%, 100% { transform: translate(0,0); } 50% { transform: translate(30px,-30px); } }
-
-  .hero-content { position: relative; max-width: 780px; }
-  .hero-badge { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--border); background: var(--surface); padding: 6px 16px; border-radius: 100px; font-size: 12px; color: var(--soft); margin-bottom: 28px; }
-  .hero-badge-dot { width: 6px; height: 6px; background: var(--accent3); border-radius: 50%; animation: pulse 2s infinite; }
+  .hero-inner { padding: 0 36px; max-width: 760px; }
+  .hero-badge { display: inline-flex; align-items: center; gap: 8px; border: 2px solid var(--ink); background: #fff; padding: 8px 18px; border-radius: 100px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; color: var(--muted); margin-bottom: 24px; box-shadow: 3px 3px 0 var(--ink); }
+  .hero-badge-dot { width: 7px; height: 7px; background: var(--green); border-radius: 50%; animation: pulse 2s infinite; }
   @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
 
-  .hero h1 { font-size: clamp(38px, 6vw, 72px); font-weight: 900; line-height: 1.05; letter-spacing: -2.5px; margin-bottom: 20px; }
-  .hero h1 .grad { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .hero h1 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(32px, 5vw, 54px); font-weight: 700; line-height: 1.2; margin-bottom: 20px; }
 
-  .hero-sub { font-size: 17px; color: var(--soft); max-width: 520px; margin-bottom: 16px; line-height: 1.75; }
-  .hero-proof { display: flex; gap: 20px; align-items: center; margin-bottom: 36px; flex-wrap: wrap; }
-  .hero-proof-item { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
-  .hero-proof-item .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent3); flex-shrink: 0; }
+  .hero-sub { font-size: 16px; color: var(--muted); max-width: 500px; margin-bottom: 16px; line-height: 1.75; }
+  .hero-proof { display: flex; gap: 18px; align-items: center; margin-bottom: 30px; flex-wrap: wrap; }
+  .hero-proof-item { font-size: 12px; color: var(--muted); font-weight: 700; font-family: 'JetBrains Mono', monospace; display: flex; align-items: center; gap: 6px; }
+  .hero-proof-item .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
 
   .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
-  .btn-wa { background: #25d366; color: white; text-decoration: none; padding: 15px 28px; border-radius: 12px; font-weight: 700; font-size: 15px; transition: opacity .2s, transform .2s; display: inline-flex; align-items: center; gap: 8px; }
-  .btn-wa:hover { opacity: .88; transform: translateY(-1px); }
+  .btn-wa { background: #25d366; color: white; text-decoration: none; padding: 13px 26px; border-radius: 100px; border: 2px solid var(--ink); font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 13px; transition: transform .12s, box-shadow .12s; display: inline-flex; align-items: center; gap: 8px; box-shadow: 4px 4px 0 var(--ink); }
+  .btn-wa:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
   .btn-wa svg { flex-shrink: 0; }
-  .btn-ghost { border: 1px solid var(--border); color: var(--text); text-decoration: none; padding: 15px 28px; border-radius: 12px; font-weight: 600; font-size: 15px; transition: border-color .2s, background .2s; display: inline-block; }
-  .btn-ghost:hover { border-color: #333; background: var(--surface); }
+  .btn-ghost { border: 2px solid var(--ink); color: var(--ink); background: #fff; text-decoration: none; padding: 13px 26px; border-radius: 100px; font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 13px; transition: transform .12s, box-shadow .12s; display: inline-block; box-shadow: 4px 4px 0 var(--ink); }
+  .btn-ghost:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
 
   /* STATS */
-  .stats { display: flex; gap: 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-  .stat { flex: 1; padding: 32px 60px; border-right: 1px solid var(--border); }
+  .stats { display: flex; gap: 0; border-top: 2px solid var(--ink); }
+  .stat { flex: 1; padding: 26px 32px; border-right: 2px solid var(--ink); }
   .stat:last-child { border-right: none; }
-  .stat-num { font-size: 38px; font-weight: 900; letter-spacing: -2px; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-  .stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+  .stat-num { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; font-weight: 600; }
 
   /* SECTION */
-  .section { max-width: 1100px; margin: 0 auto; padding: 100px 60px; }
-  .section-tag { font-size: 11px; text-transform: uppercase; letter-spacing: 3px; color: var(--accent); font-weight: 700; margin-bottom: 12px; }
-  .section-title { font-size: clamp(26px, 4vw, 40px); font-weight: 800; letter-spacing: -1.5px; margin-bottom: 14px; }
-  .section-sub { font-size: 16px; color: var(--soft); max-width: 500px; line-height: 1.7; margin-bottom: 60px; }
+  .section { max-width: 1100px; margin: 0 auto; padding: 72px 40px 20px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 10px; }
+  .sec-title { font-family: 'Space Grotesk', sans-serif; font-size: clamp(26px, 4vw, 34px); font-weight: 700; margin: 14px 0 12px; }
+  .sec-sub { font-size: 15px; color: var(--muted); max-width: 520px; margin-bottom: 40px; line-height: 1.7; }
+  .sec-divider { border: none; border-top: 2px solid var(--ink); }
+
+  /* CARD base */
+  .card {
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 22px 24px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .card::before, .card::after { content: ''; position: absolute; width: 18px; height: 18px; pointer-events: none; }
+  .card::before { top: -2px; left: -2px; border-top: 3px solid var(--accent, var(--pink)); border-left: 3px solid var(--accent, var(--pink)); border-radius: 14px 0 0 0; }
+  .card::after { bottom: -2px; right: -2px; border-bottom: 3px solid var(--accent, var(--pink)); border-right: 3px solid var(--accent, var(--pink)); border-radius: 0 0 14px 0; }
+  .card:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--accent, var(--pink)); }
 
   /* SERVICES */
-  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .service-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px; transition: border-color .2s, transform .2s; }
-  .service-card:hover { border-color: #2e2e40; transform: translateY(-3px); }
-  .service-card h3 { font-size: 17px; font-weight: 700; margin-bottom: 10px; letter-spacing: -.3px; }
+  .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .service-card .service-class { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--accent, var(--pink)); letter-spacing: .5px; margin-bottom: 10px; }
+  .service-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 700; margin-bottom: 8px; }
   .service-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
 
   /* PROCESS */
-  .process-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .process-step { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 36px 32px; transition: border-color .2s, transform .2s; }
-  .process-step:hover { border-color: #2e2e40; transform: translateY(-3px); }
-  .step-num { font-size: 44px; font-weight: 900; letter-spacing: -3px; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 14px; line-height: 1; opacity: .6; }
-  .process-step h3 { font-size: 20px; font-weight: 700; letter-spacing: -.4px; margin-bottom: 10px; }
-  .process-step p { font-size: 14px; color: var(--muted); line-height: 1.75; }
+  .process-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .step-num { font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700; color: var(--accent, var(--pink)); margin-bottom: 8px; line-height: 1; }
+  .process-step h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 8px; }
+  .process-step p { font-size: 13px; color: var(--muted); line-height: 1.75; }
 
   /* PRICING */
-  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 32px 28px; position: relative; transition: transform .2s; }
-  .price-card:hover { transform: translateY(-4px); }
-  .price-card.featured { border-color: var(--accent); background: rgba(249,115,22,.04); }
-  .featured-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--grad); color: white; font-size: 11px; font-weight: 700; padding: 4px 16px; border-radius: 20px; white-space: nowrap; }
-  .price-name { font-size: 13px; font-weight: 600; color: var(--soft); margin-bottom: 14px; text-transform: uppercase; letter-spacing: 1px; }
-  .price-amount { font-size: 36px; font-weight: 900; letter-spacing: -2px; margin-bottom: 4px; }
-  .price-period { font-size: 13px; color: var(--muted); margin-bottom: 24px; }
-  .price-features { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 28px; }
-  .price-features li { font-size: 13px; color: var(--soft); display: flex; align-items: flex-start; gap: 9px; }
-  .check { color: var(--accent3); font-size: 15px; flex-shrink: 0; margin-top: 1px; }
-  .price-btn { display: block; text-align: center; text-decoration: none; padding: 13px; border-radius: 12px; font-weight: 700; font-size: 14px; transition: all .2s; }
-  .price-btn-ghost { border: 1px solid var(--border); color: var(--text); }
-  .price-btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
-  .price-btn-filled { background: var(--grad); color: white; }
-  .price-btn-filled:hover { opacity: .85; }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .price-card { padding: 26px 24px; }
+  .price-card.featured { box-shadow: 5px 5px 0 var(--pink); }
+  .featured-badge { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+
+  .rank-badge { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: var(--accent, var(--blue)); color: #fff; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 14px; margin-bottom: 14px; }
+
+  .price-name { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; }
+  .price-amount { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 4px; }
+  .price-period { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); margin-bottom: 18px; }
+  .price-features { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 22px; }
+  .price-features li { font-size: 13px; color: var(--muted); display: flex; align-items: flex-start; gap: 8px; }
+  .check { color: var(--green); font-size: 14px; font-weight: 700; flex-shrink: 0; margin-top: 1px; }
+  .price-btn { display: block; text-align: center; text-decoration: none; padding: 11px; border-radius: 100px; border: 2px solid var(--ink); font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; transition: transform .12s, box-shadow .12s; }
+  .price-btn:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--ink); }
+  .price-btn-ghost { background: #fff; color: var(--ink); }
+  .price-btn-filled { background: var(--accent, var(--pink)); color: white; }
 
   /* STUDENT PRICING */
-  .student-pricing { margin-top: 24px; background: rgba(67,232,180,.04); border: 1px solid rgba(67,232,180,.2); border-radius: 20px; padding: 32px; }
-  .student-label { display: flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 2px; color: var(--accent3); margin-bottom: 20px; }
-  .student-dot { width: 6px; height: 6px; background: var(--accent3); border-radius: 50%; flex-shrink: 0; }
+  .student-pricing { margin-top: 22px; background: var(--card); border: 2px solid var(--ink); border-radius: 14px; padding: 28px; box-shadow: 4px 4px 0 var(--green); }
+  .student-label { display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--green); margin-bottom: 18px; }
+  .student-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; flex-shrink: 0; }
   .student-inner { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
-  .student-info h3 { font-size: 20px; font-weight: 700; letter-spacing: -.4px; margin-bottom: 8px; }
-  .student-info p { font-size: 14px; color: var(--muted); max-width: 480px; line-height: 1.65; margin-bottom: 16px; }
-  .student-feats { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 24px; }
-  .student-feats li { font-size: 13px; color: var(--soft); display: flex; align-items: center; gap: 6px; }
+  .student-info h3 { font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 700; margin-bottom: 8px; }
+  .student-info p { font-size: 13px; color: var(--muted); max-width: 460px; line-height: 1.65; margin-bottom: 14px; }
+  .student-feats { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 22px; }
+  .student-feats li { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 6px; }
   .student-cta { flex-shrink: 0; text-align: center; }
-  .student-price-num { font-size: 36px; font-weight: 900; letter-spacing: -2px; color: var(--accent3); margin-bottom: 4px; }
-  .student-price-note { font-size: 12px; color: var(--muted); margin-bottom: 20px; max-width: 160px; line-height: 1.5; }
-  .btn-student { display: block; text-decoration: none; padding: 13px 28px; border-radius: 12px; font-weight: 700; font-size: 14px; border: 1px solid var(--accent3); color: var(--accent3); white-space: nowrap; transition: background .2s; }
-  .btn-student:hover { background: rgba(67,232,180,.08); }
+  .student-price-num { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; color: var(--green); margin-bottom: 4px; }
+  .student-price-note { font-size: 11px; color: var(--muted); margin-bottom: 16px; max-width: 150px; line-height: 1.5; }
+  .btn-student { display: block; text-decoration: none; padding: 11px 24px; border-radius: 100px; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 12px; border: 2px solid var(--ink); background: var(--green); color: #fff; white-space: nowrap; box-shadow: 3px 3px 0 var(--ink); transition: transform .12s; }
+  .btn-student:hover { transform: translate(-1px,-1px); }
 
   /* FAQ */
-  .faq-list { display: flex; flex-direction: column; gap: 2px; }
-  .faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; transition: border-color .2s; }
-  .faq-item.open { border-color: #2e2e3a; }
-  .faq-q { font-size: 16px; font-weight: 700; letter-spacing: -.3px; padding: 22px 28px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; user-select: none; }
-  .faq-q:hover { color: var(--accent); }
-  .faq-icon { flex-shrink: 0; width: 20px; height: 20px; border: 1px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; color: var(--muted); transition: transform .3s, border-color .2s; }
-  .faq-item.open .faq-icon { transform: rotate(45deg); border-color: var(--accent); color: var(--accent); }
+  .faq-list { display: flex; flex-direction: column; gap: 10px; }
+  .faq-item { background: var(--card); border: 2px solid var(--ink); border-radius: 12px; overflow: hidden; box-shadow: 3px 3px 0 rgba(23,23,26,.1); }
+  .faq-item.open { box-shadow: 4px 4px 0 var(--pink); }
+  .faq-q { font-family: 'Space Grotesk', sans-serif; font-size: 16px; font-weight: 700; padding: 18px 24px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; user-select: none; }
+  .faq-q:hover { color: var(--pink); }
+  .faq-icon { flex-shrink: 0; width: 22px; height: 22px; border: 2px solid var(--ink); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 14px; transition: transform .3s; }
+  .faq-item.open .faq-icon { transform: rotate(45deg); background: var(--pink); color: #fff; border-color: var(--pink); }
   .faq-body { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .3s ease; }
   .faq-item.open .faq-body { grid-template-rows: 1fr; }
   .faq-body-inner { overflow: hidden; }
-  .faq-a { font-size: 14px; color: var(--muted); line-height: 1.75; padding: 0 28px 22px; }
+  .faq-a { font-size: 13px; color: var(--muted); line-height: 1.75; padding: 0 24px 20px; }
 
   /* CTA */
-  .cta { margin: 0 60px 100px; background: var(--surface); border: 1px solid var(--border); border-radius: 28px; padding: 80px 60px; text-align: center; position: relative; overflow: hidden; }
-  .cta-blob { position: absolute; width: 400px; height: 400px; border-radius: 50%; filter: blur(100px); opacity: .07; }
-  .cta-blob-1 { background: var(--accent); top: -150px; left: -100px; }
-  .cta-blob-2 { background: var(--accent2); bottom: -150px; right: -100px; }
-  .cta h2 { font-size: clamp(26px, 4vw, 46px); font-weight: 900; letter-spacing: -2px; margin-bottom: 12px; position: relative; }
-  .cta-sub { font-size: 16px; color: var(--soft); margin-bottom: 8px; position: relative; }
-  .cta-urgency { font-size: 13px; color: var(--accent); font-weight: 600; margin-bottom: 36px; position: relative; }
-  .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+  .cta { margin: 20px 40px 90px; background: var(--card); border: 2.5px solid var(--ink); border-radius: 18px; text-align: center; position: relative; padding: 60px 40px; }
+  .cta h2 { font-family: 'Space Grotesk', sans-serif; font-size: clamp(26px, 4vw, 38px); font-weight: 700; margin-bottom: 12px; }
+  .cta-sub { font-size: 15px; color: var(--muted); margin-bottom: 8px; }
+  .cta-urgency { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--pink); font-weight: 700; margin-bottom: 32px; }
+  .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
 
   /* ANIMATIONS */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(18px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-  .hero-badge { animation: fadeUp .45s ease forwards; }
-  .hero h1 { animation: fadeUp .55s .1s ease both; }
-  .hero-sub { animation: fadeUp .55s .2s ease both; }
-  .hero-proof { animation: fadeUp .55s .25s ease both; }
-  .hero-btns { animation: fadeUp .55s .3s ease both; }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-badge, .hero h1, .hero-sub, .hero-proof, .hero-btns { animation: fadeUp .5s ease both; }
+  .hero h1 { animation-delay: .05s; } .hero-sub { animation-delay: .1s; } .hero-proof { animation-delay: .15s; } .hero-btns { animation-delay: .2s; }
 
-  .stat, .service-card, .process-step, .price-card, .faq-item,
-  .section-tag, .section-title, .section-sub,
-  .student-pricing, .cta {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity .45s ease, transform .45s ease;
-  }
+  .stat, .card, .faq-item, .sec-title, .student-pricing, .cta { opacity: 0; transform: translateY(14px); transition: opacity .4s ease, transform .4s ease; }
   .anim-visible { opacity: 1 !important; transform: translateY(0) !important; }
 
   @media (prefers-reduced-motion: reduce) {
     .hero-badge, .hero h1, .hero-sub, .hero-proof, .hero-btns { animation: none; opacity: 1; transform: none; }
-    .stat, .service-card, .process-step, .price-card, .faq-item,
-    .section-tag, .section-title, .section-sub, .student-pricing, .cta {
-      opacity: 1; transform: none; transition: none;
-    }
+    .stat, .card, .faq-item, .sec-title, .student-pricing, .cta { opacity: 1; transform: none; transition: none; }
   }
 
   /* WA FAB */
-  .wa-fab { position: fixed; bottom: 20px; right: 16px; background: #25d366; color: #fff; border-radius: 50px; padding: 12px 18px 12px 14px; display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-size: 14px; box-shadow: 0 4px 20px rgba(37,211,102,.45); z-index: 998; transition: transform .2s, box-shadow .2s; }
-  .wa-fab:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(37,211,102,.6); }
+  .wa-fab { position: fixed; bottom: 20px; right: 16px; background: #25d366; color: #fff; border: 2px solid var(--ink); border-radius: 50px; padding: 12px 18px 12px 14px; display: flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 13px; box-shadow: 4px 4px 0 var(--ink); z-index: 998; transition: transform .15s; }
+  .wa-fab:hover { transform: translate(-2px,-2px); }
   .wa-fab svg { flex-shrink: 0; }
 
   /* FOOTER */
-  footer { border-top: 1px solid var(--border); padding: 36px 60px; display: flex; justify-content: space-between; align-items: center; }
-  .footer-logo { font-weight: 800; font-size: 16px; background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-  .footer-text { font-size: 13px; color: var(--muted); }
-  .footer-links { display: flex; gap: 24px; }
-  .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: color .2s; }
-  .footer-links a:hover { color: var(--text); }
+  footer { border-top: 2px solid var(--ink); padding: 26px 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+  .footer-logo { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 16px; }
+  .footer-text { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; }
+  .footer-links { display: flex; gap: 20px; }
+  .footer-links a { color: var(--muted); text-decoration: none; font-size: 12px; font-weight: 600; font-family: 'JetBrains Mono', monospace; transition: color .2s; }
+  .footer-links a:hover { color: var(--pink); }
 
   /* MOBILE */
   @media (max-width: 768px) {
-    nav { padding: 14px 20px; }
+    nav { padding: 0 16px; height: 54px; }
     .nav-links a:not(.nav-cta) { display: none; }
     .nav-links { gap: 0; }
-    .nav-cta { padding: 8px 16px; font-size: 12px; }
+    .nav-cta { padding: 7px 16px; font-size: 11px; }
 
-    .hero { padding: 48px 20px 40px; min-height: auto; }
-    .hero-sub { font-size: 15px; }
-    .hero-btns { flex-direction: column; gap: 10px; }
-    .btn-wa, .btn-ghost { padding: 13px 24px; font-size: 14px; text-align: center; justify-content: center; }
+    .frame { margin: 24px 12px; padding-top: 40px; }
+    .hero-inner { padding: 0 20px; }
+    .hero h1 { font-size: 30px; }
+    .hero-btns { flex-direction: column; }
+    .btn-wa, .btn-ghost { padding: 13px 24px; font-size: 13px; text-align: center; justify-content: center; }
 
     .stats { flex-direction: column; }
-    .stat { padding: 20px; border-right: none; border-bottom: 1px solid var(--border); }
-    .stat-num { font-size: 32px; }
+    .stat { padding: 18px 20px; border-right: none; border-bottom: 2px solid var(--ink); }
+    .stat-num { font-size: 26px; }
 
-    .section { padding: 52px 20px; }
-    .section-sub { font-size: 14px; margin-bottom: 36px; }
+    .section { padding: 48px 20px 12px; }
 
-    .services-grid { grid-template-columns: 1fr; gap: 10px; }
-    .service-card { padding: 22px; }
+    .services-grid, .process-grid, .pricing-grid { grid-template-columns: 1fr; }
 
-    .process-grid { grid-template-columns: 1fr; gap: 10px; }
-    .process-step { padding: 24px; }
-    .step-num { font-size: 36px; }
-
-    .pricing-grid { grid-template-columns: 1fr; gap: 12px; }
-    .price-card { padding: 26px 22px; }
-    .price-amount { font-size: 30px; }
-
-    .student-pricing { padding: 24px 20px; }
+    .student-pricing { padding: 22px 18px; }
     .student-inner { flex-direction: column; gap: 20px; }
-    .student-cta { width: 100%; }
+    .student-cta { width: 100%; text-align: left; }
     .student-price-note { max-width: 100%; }
     .btn-student { text-align: center; }
 
-    .faq-q { font-size: 14px; padding: 18px 20px; }
-    .faq-a { font-size: 13px; padding: 0 20px 18px; }
+    .faq-q { font-size: 15px; padding: 16px 18px; }
+    .faq-a { font-size: 13px; padding: 0 18px 16px; }
 
-    .cta { margin: 0 16px 60px; padding: 40px 20px; border-radius: 20px; }
-    .cta h2 { letter-spacing: -1px; }
-    .cta-sub { font-size: 14px; }
+    .cta { margin: 16px 16px 60px; padding: 36px 20px; }
     .cta-btns { flex-direction: column; align-items: center; }
 
-    footer { flex-direction: column; gap: 14px; text-align: center; padding: 28px 20px; }
+    footer { flex-direction: column; text-align: center; padding: 22px 20px; }
     .footer-links { gap: 16px; flex-wrap: wrap; justify-content: center; }
 
     .wa-fab span { display: none; }
     .wa-fab { padding: 14px; border-radius: 50%; }
-  }
-
-  @media (max-width: 400px) {
-    .hero { padding: 36px 16px 32px; }
-    .section { padding: 40px 16px; }
-    .cta { margin: 0 12px 48px; padding: 32px 16px; }
   }
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="nav-logo">Kagenoire</div>
+  <div class="nav-logo"><span class="sq"></span>Kagenoire</div>
   <div class="nav-links">
-    <a href="#layanan">Layanan</a>
-    <a href="#harga">Harga</a>
+    <a href="#layanan">SKILL TREE</a>
+    <a href="#harga">GUILD BOARD</a>
     <a href="#kontak" class="nav-cta">Chat WA</a>
   </div>
 </nav>
 
 <section class="hero">
-  <div class="hero-bg">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
+  <div class="frame">
+    <span class="tag tag-ink frame-tag-tl">KAGENOIRE // LANDING</span>
+    <span class="tag tag-yellow frame-tag-tr">JASA WEBSITE PROFESIONAL</span>
+    <svg class="star-deco" style="top:-26px; right:-14px; width:20px; height:20px;" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9 16.5,13.5 18.5,21 12,16.5 5.5,21 7.5,13.5 2,9 9,9"/></svg>
+
+    <div class="hero-inner">
+      <div class="hero-badge">
+        <span class="hero-badge-dot"></span>
+        [ QUEST BOARD OPEN ] Slot proyek baru tersedia · Respons &lt; 1 jam
+      </div>
+      <h1>Rank up bisnismu. Website jadi 3 hari, <mark>mulai</mark> <mark class="m-pink">Rp 500rb.</mark></h1>
+      <p class="hero-sub">Landing page, toko online, hingga web app. Desain kustom, fast loading, dan source code diserahkan penuh.</p>
+      <div class="hero-proof">
+        <div class="hero-proof-item"><span class="dot"></span> 40+ QUEST CLEARED</div>
+        <div class="hero-proof-item"><span class="dot"></span> REVISI SAMPAI PUAS</div>
+        <div class="hero-proof-item"><span class="dot"></span> NO HIDDEN COST</div>
+      </div>
+      <div class="hero-btns">
+        <a href="https://wa.me/6289519950372?text=Halo+Kagenoire,+saya+mau+konsultasi+soal+website" class="btn-wa" target="_blank" rel="noopener">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.867-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.345.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+          Chat WA Sekarang
+        </a>
+        <a href="#harga" class="btn-ghost">Lihat Guild Board</a>
+      </div>
+    </div>
+
+    <div class="frame-foot">
+      <span>001 // PORTOFOLIO JASA</span>
+      <span>BANDUNG, INDONESIA</span>
+    </div>
   </div>
-  <div class="hero-content">
-    <div class="hero-badge">
-      <span class="hero-badge-dot"></span>
-      Tersedia untuk proyek baru · Respons dalam 1 jam
+
+  <div class="stats" style="max-width:1100px; margin:0 auto; border-radius:0 0 18px 18px; overflow:hidden; border:2.5px solid var(--ink); border-top:none; margin-top:-40px; position:relative; background:#fff;">
+    <div class="stat">
+      <div class="stat-num">40+</div>
+      <div class="stat-label">Quest cleared</div>
     </div>
-    <h1>Website profesional<br>dalam 3 hari,<br><span class="grad">mulai Rp 500rb</span></h1>
-    <p class="hero-sub">Landing page, toko online, hingga web app. Desain kustom, fast loading, dan source code diserahkan penuh.</p>
-    <div class="hero-proof">
-      <div class="hero-proof-item"><span class="dot"></span> 40+ proyek selesai</div>
-      <div class="hero-proof-item"><span class="dot"></span> Revisi sampai puas</div>
-      <div class="hero-proof-item"><span class="dot"></span> Tidak ada biaya tersembunyi</div>
+    <div class="stat">
+      <div class="stat-num">98%</div>
+      <div class="stat-label">Klien puas & repeat order</div>
     </div>
-    <div class="hero-btns">
-      <a href="https://wa.me/6289519950372?text=Halo+Kagenoire,+saya+mau+konsultasi+soal+website" class="btn-wa" target="_blank" rel="noopener">
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.867-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.345.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
-        Chat WA Sekarang
-      </a>
-      <a href="#harga" class="btn-ghost">Lihat Paket Harga</a>
+    <div class="stat">
+      <div class="stat-num">3 hari</div>
+      <div class="stat-label">Rata-rata pengerjaan</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">1 jam</div>
+      <div class="stat-label">Waktu respons WA</div>
     </div>
   </div>
 </section>
 
-<div class="stats">
-  <div class="stat">
-    <div class="stat-num">40+</div>
-    <div class="stat-label">Proyek selesai</div>
-  </div>
-  <div class="stat">
-    <div class="stat-num">98%</div>
-    <div class="stat-label">Klien puas dan repeat order</div>
-  </div>
-  <div class="stat">
-    <div class="stat-num">3 hari</div>
-    <div class="stat-label">Rata-rata waktu pengerjaan</div>
-  </div>
-  <div class="stat">
-    <div class="stat-num">1 jam</div>
-    <div class="stat-label">Waktu respons WA</div>
-  </div>
-</div>
-
 <section class="section" id="layanan">
-  <div class="section-tag">Layanan</div>
-  <h2 class="section-title">Apa yang kami kerjakan</h2>
-  <p class="section-sub">Solusi digital untuk UMKM, startup, dan bisnis yang ingin tampil profesional online.</p>
+  <div class="sec-head">
+    <span class="tag tag-ink">002 // SKILL TREE</span>
+    <span class="tag tag-blue">6 LAYANAN</span>
+  </div>
+  <hr class="sec-divider">
+  <h2 class="sec-title">Apa yang kami kerjakan</h2>
+  <p class="sec-sub">Solusi digital untuk UMKM, startup, dan bisnis yang ingin tampil profesional online.</p>
 
   <div class="services-grid">
-    <div class="service-card">
+    <div class="card" style="--accent: var(--pink);">
+      <div class="service-class">[ CLASS: LANDING PAGE ]</div>
       <h3>Landing Page</h3>
       <p>Halaman promosi yang menarik dan cepat. Cocok untuk produk, event, atau kampanye marketing yang butuh konversi tinggi.</p>
     </div>
-    <div class="service-card">
+    <div class="card" style="--accent: var(--blue);">
+      <div class="service-class">[ CLASS: E-COMMERCE ]</div>
       <h3>Website Toko Online</h3>
       <p>Platform jualan online lengkap dengan katalog produk, keranjang, dan manajemen order. Siap terima pembeli hari ini.</p>
     </div>
-    <div class="service-card">
+    <div class="card" style="--accent: var(--green);">
+      <div class="service-class">[ CLASS: CORPORATE ]</div>
       <h3>Website Perusahaan</h3>
       <p>Profil bisnis profesional yang membangun kepercayaan klien. Lengkap dengan halaman layanan, tim, dan portofolio.</p>
     </div>
-    <div class="service-card">
+    <div class="card" style="--accent: var(--orange);">
+      <div class="service-class">[ CLASS: WEB APP ]</div>
       <h3>Web App & Dashboard</h3>
       <p>Aplikasi web interaktif: sistem absensi, dashboard laporan, manajemen inventori, dan aplikasi internal bisnis.</p>
     </div>
-    <div class="service-card">
+    <div class="card" style="--accent: var(--yellow);">
+      <div class="service-class">[ CLASS: AUTOMATION ]</div>
       <h3>Bot & Otomasi</h3>
       <p>Otomasi proses bisnis via WhatsApp bot, notifikasi otomatis, dan integrasi antar sistem untuk hemat waktu operasional.</p>
     </div>
-    <div class="service-card">
+    <div class="card" style="--accent: var(--pink);">
+      <div class="service-class">[ CLASS: SUPPORT ]</div>
       <h3>Maintenance & Revisi</h3>
       <p>Update konten, perbaikan bug, penambahan fitur, dan perawatan rutin website yang sudah ada agar tetap berjalan optimal.</p>
     </div>
@@ -338,27 +354,31 @@
 </section>
 
 <section class="section" id="proses">
-  <div class="section-tag">Cara Kerja</div>
-  <h2 class="section-title">Dari obrolan sampai selesai</h2>
-  <p class="section-sub">Proses yang simpel dan transparan, tanpa bikin Anda pusing.</p>
+  <div class="sec-head">
+    <span class="tag tag-ink">003 // QUEST PROGRESSION</span>
+    <span class="tag tag-green">4 LANGKAH</span>
+  </div>
+  <hr class="sec-divider">
+  <h2 class="sec-title">Dari obrolan sampai selesai</h2>
+  <p class="sec-sub">Proses yang simpel dan transparan, tanpa bikin Anda pusing.</p>
 
   <div class="process-grid">
-    <div class="process-step">
+    <div class="card" style="--accent: var(--pink);">
       <div class="step-num">01</div>
       <h3>Konsultasi</h3>
       <p>Chat via WhatsApp, ceritakan kebutuhan Anda. Tidak ada biaya konsultasi, tidak ada komitmen. Saya pelajari bisnis Anda sebelum mulai apa pun.</p>
     </div>
-    <div class="process-step">
+    <div class="card" style="--accent: var(--blue);">
       <div class="step-num">02</div>
       <h3>Persetujuan & Brief</h3>
       <p>Kita sepakati scope, estimasi waktu, dan harga sebelum mulai. Tidak ada biaya tersembunyi, tidak ada perubahan harga di tengah jalan.</p>
     </div>
-    <div class="process-step">
+    <div class="card" style="--accent: var(--green);">
       <div class="step-num">03</div>
       <h3>Pengerjaan</h3>
       <p>Saya kerjakan dengan update progres berkala. Anda bisa kasih masukan di tengah proses, bukan hanya di akhir. Revisi sudah termasuk dalam harga.</p>
     </div>
-    <div class="process-step">
+    <div class="card" style="--accent: var(--orange);">
       <div class="step-num">04</div>
       <h3>Serah Terima</h3>
       <p>Website jadi, source code diserahkan, dan saya bantu upload ke hosting. Pertanyaan setelah proyek selesai tetap dilayani.</p>
@@ -367,12 +387,17 @@
 </section>
 
 <section class="section" id="harga">
-  <div class="section-tag">Harga</div>
-  <h2 class="section-title">Transparan, tidak ada biaya tersembunyi</h2>
-  <p class="section-sub">Pilih paket yang sesuai kebutuhan, atau hubungi kami untuk penawaran kustom.</p>
+  <div class="sec-head">
+    <span class="tag tag-ink">004 // GUILD BOARD</span>
+    <span class="tag tag-blue">PILIH RANK-MU</span>
+  </div>
+  <hr class="sec-divider">
+  <h2 class="sec-title">Transparan, tidak ada biaya tersembunyi</h2>
+  <p class="sec-sub">Pilih rank yang sesuai kebutuhan, atau hubungi kami untuk penawaran kustom.</p>
 
   <div class="pricing-grid">
-    <div class="price-card">
+    <div class="price-card card" style="--accent: var(--blue);">
+      <div class="rank-badge">C</div>
       <div class="price-name">Starter</div>
       <div class="price-amount">Rp 500rb</div>
       <div class="price-period">sekali bayar</div>
@@ -386,8 +411,9 @@
       <a href="https://wa.me/6289519950372?text=Halo,+saya+mau+pesan+paket+Starter" class="price-btn price-btn-ghost" target="_blank">Pesan via WA</a>
     </div>
 
-    <div class="price-card featured">
-      <div class="featured-badge">Paling Populer</div>
+    <div class="price-card card featured" style="--accent: var(--pink);">
+      <span class="featured-badge tag tag-pink">★ PALING POPULER</span>
+      <div class="rank-badge">A</div>
       <div class="price-name">Professional</div>
       <div class="price-amount">Rp 1,2jt</div>
       <div class="price-period">sekali bayar</div>
@@ -403,7 +429,8 @@
       <a href="https://wa.me/6289519950372?text=Halo,+saya+mau+pesan+paket+Professional" class="price-btn price-btn-filled" target="_blank">Pesan via WA</a>
     </div>
 
-    <div class="price-card">
+    <div class="price-card card" style="--accent: var(--orange);">
+      <div class="rank-badge">S</div>
       <div class="price-name">Business</div>
       <div class="price-amount">Rp 2,5jt+</div>
       <div class="price-period">harga kustom</div>
@@ -420,7 +447,7 @@
   </div>
 
   <div class="student-pricing">
-    <div class="student-label"><span class="student-dot"></span> Khusus Mahasiswa</div>
+    <div class="student-label"><span class="student-dot"></span> Side Quest Mahasiswa</div>
     <div class="student-inner">
       <div class="student-info">
         <h3>Paket Tugas & Portofolio Kuliah</h3>
@@ -443,9 +470,13 @@
 </section>
 
 <section class="section">
-  <div class="section-tag">FAQ</div>
-  <h2 class="section-title">Pertanyaan yang sering ditanya</h2>
-  <p class="section-sub">Kalau ada yang belum terjawab, langsung tanya via WhatsApp.</p>
+  <div class="sec-head">
+    <span class="tag tag-ink">005 // FAQ</span>
+    <span class="tag tag-orange">6 PERTANYAAN</span>
+  </div>
+  <hr class="sec-divider">
+  <h2 class="sec-title">Pertanyaan yang sering ditanya</h2>
+  <p class="sec-sub">Kalau ada yang belum terjawab, langsung tanya via WhatsApp.</p>
 
   <div class="faq-list">
     <div class="faq-item">
@@ -476,14 +507,13 @@
 </section>
 
 <div class="cta" id="kontak">
-  <div class="cta-blob cta-blob-1"></div>
-  <div class="cta-blob cta-blob-2"></div>
-  <h2>Siap mulai proyek Anda?</h2>
+  <span class="tag tag-ink" style="position:absolute; top:-14px; left:24px;">006 // KONTAK</span>
+  <h2>Siap Mulai Quest-mu?</h2>
   <p class="cta-sub">Konsultasi gratis, tanpa komitmen. Ceritakan kebutuhan Anda dan kami siapkan solusinya.</p>
-  <p class="cta-urgency">Respons dalam 1 jam di jam kerja</p>
+  <p class="cta-urgency">RESPONS DALAM 1 JAM DI JAM KERJA</p>
   <div class="cta-btns">
     <a href="https://wa.me/6289519950372?text=Halo+Kagenoire,+saya+mau+konsultasi+soal+website" class="btn-wa" target="_blank" rel="noopener">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.867-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.345.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.867-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.345.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
       Chat WA Sekarang
     </a>
     <a href="mailto:Kagenoire404@gmail.com" class="btn-ghost">Kirim Email</a>
@@ -491,7 +521,7 @@
 </div>
 
 <a href="https://wa.me/6289519950372?text=Halo+Kagenoire,+saya+mau+konsultasi+soal+website" class="wa-fab" target="_blank" rel="noopener">
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.867-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.345.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.867-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.345.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
   <span>Chat WA</span>
 </a>
 
@@ -519,7 +549,7 @@
     const o = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { [...e.target.children].forEach((c,i) => setTimeout(() => c.classList.add('anim-visible'), i*80)); o.unobserve(e.target); } }); }, {threshold:.08});
     o.observe(p);
   });
-  document.querySelectorAll('.section-tag, .section-title, .section-sub, .student-pricing, .cta').forEach(el => {
+  document.querySelectorAll('.sec-title, .student-pricing, .cta').forEach(el => {
     const o = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('anim-visible'); o.unobserve(e.target); } }); }, {threshold:.1});
     o.observe(el);
   });

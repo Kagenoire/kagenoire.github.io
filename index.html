@@ -7,530 +7,422 @@
 <link rel="icon" href="https://github.com/Kagenoire.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #080c10;
-    --surface: #0d1117;
-    --surface2: #161b22;
-    --border: #1e2530;
-    --border2: #30363d;
-    --text: #e6edf3;
-    --muted: #7d8590;
-    --muted2: #484f58;
-    --accent: #f97316;
-    --accent2: #39d0b6;
+    --bg: #fafafa;
+    --ink: #17171a;
+    --card: #ffffff;
+    --muted: #63636e;
+    --line: #d8d8dc;
+    --pink: #ff4f8f;
+    --yellow: #ffd23f;
+    --blue: #4c6fff;
+    --green: #1fb779;
+    --orange: #ff7a3d;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
 
   body {
     font-family: 'Inter', -apple-system, sans-serif;
     background: var(--bg);
-    color: var(--text);
+    background-image: radial-gradient(rgba(0,0,0,.09) 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ink);
     line-height: 1.6;
     font-size: 15px;
-    -webkit-font-smoothing: antialiased;
   }
+
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  /* HIGHLIGHTER MARK */
+  mark {
+    background: var(--yellow);
+    color: var(--ink);
+    padding: 2px 8px;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+    font-weight: 800;
+  }
+  mark.m-pink { background: var(--pink); color: #fff; }
+
+  /* TAG PILLS */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: .3px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .tag-ink { background: var(--ink); color: #fff; }
+  .tag-yellow { background: var(--yellow); color: var(--ink); border: 2px solid var(--ink); }
+  .tag-pink { background: var(--pink); color: #fff; }
+  .tag-blue { background: var(--blue); color: #fff; }
+  .tag-green { background: var(--green); color: #fff; }
+  .tag-orange { background: var(--orange); color: #fff; }
+  .tag-outline { background: #fff; color: var(--ink); border: 2px solid var(--ink); }
 
   /* NAV */
   nav {
     padding: 0 40px;
-    height: 52px;
+    height: 60px;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 2px solid var(--ink);
     position: sticky;
     top: 0;
-    background: rgba(8,12,16,0.94);
-    backdrop-filter: blur(16px);
+    background: rgba(250,250,250,0.92);
+    backdrop-filter: blur(10px);
     z-index: 10;
   }
 
-  .logo {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--text);
-  }
+  .logo { display: inline-flex; align-items: center; gap: 8px; font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 700; color: var(--ink); }
+  .logo .sq { width: 14px; height: 14px; background: var(--pink); border-radius: 3px; display: inline-block; }
+  .logo .dot { color: var(--blue); }
 
-  .logo .br { color: var(--accent); }
+  .nav-links { display: flex; gap: 22px; align-items: center; }
 
-  .nav-links { display: flex; gap: 20px; align-items: center; }
-
-  nav a {
+  nav a.nav-text {
     color: var(--muted);
     text-decoration: none;
-    font-size: 13px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .4px;
     transition: color .15s;
   }
+  nav a.nav-text:hover { color: var(--ink); }
 
-  nav a:hover { color: var(--text); }
-
-  .nav-text { font-size: 13px; }
-
-  .btn-nav {
-    background: var(--accent);
-    color: #fff !important;
-    padding: 5px 13px;
-    border-radius: 6px;
-    font-size: 12px;
-    font-weight: 600;
+  .btn-nav, .btn-nav-outline {
+    text-decoration: none;
     font-family: 'JetBrains Mono', monospace;
-    letter-spacing: .3px;
-  }
-
-  .btn-nav:hover { opacity: .8; }
-
-  .btn-nav-outline {
-    border: 1px solid var(--border2);
-    color: var(--muted) !important;
-    padding: 5px 13px;
-    border-radius: 6px;
     font-size: 12px;
-    font-weight: 600;
-    font-family: 'JetBrains Mono', monospace;
-    letter-spacing: .3px;
-    transition: border-color .15s, color .15s !important;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 100px;
+    border: 2px solid var(--ink);
+    transition: transform .12s, box-shadow .12s;
   }
+  .btn-nav { background: var(--pink); color: #fff; box-shadow: 3px 3px 0 var(--ink); }
+  .btn-nav-outline { background: #fff; color: var(--ink); }
+  .btn-nav:hover, .btn-nav-outline:hover { transform: translate(-1px,-1px); box-shadow: 4px 4px 0 var(--ink); }
 
-  .btn-nav-outline:hover {
-    border-color: var(--accent);
-    color: var(--accent) !important;
-    background: rgba(249,115,22,.08);
+  /* FRAME (bordered section wrapper w/ corner tags) */
+  .frame {
+    max-width: 1040px;
+    margin: 40px auto;
+    border: 2.5px solid var(--ink);
+    border-radius: 18px;
+    position: relative;
+    background: var(--card);
+    padding-top: 44px;
+    padding-bottom: 30px;
   }
+  .frame-tag-tl, .frame-tag-tr {
+    position: absolute;
+    top: -14px;
+  }
+  .frame-tag-tl { left: 24px; }
+  .frame-tag-tr { right: 24px; }
+  .frame-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 32px 0;
+    margin-top: 24px;
+    border-top: 2px solid var(--line);
+  }
+  .frame-foot span { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); }
+
+  .star-deco { position: absolute; color: var(--pink); }
 
   /* HERO */
-  .hero {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 88px 40px 72px;
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 40px;
+    padding: 0 36px;
+    align-items: center;
   }
 
-  .hero-tag {
+  .term-window {
+    background: #14141a;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 6px 6px 0 rgba(23,23,26,.15);
+  }
+  .term-bar { height: 32px; background: #22222b; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+  .term-dot { width: 10px; height: 10px; border-radius: 50%; }
+  .term-dot.r { background: #ff5f57; } .term-dot.y { background: #febc2e; } .term-dot.g { background: #28c840; }
+  .term-body { padding: 20px 18px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.85; color: #dcdce6; }
+  .term-body .c1 { color: #ff8fc9; } .term-body .c2 { color: #6fd3ff; } .term-body .c3 { color: #ffd23f; } .term-body .c4 { color: #8fe0a8; }
+
+  .chat-bubble {
+    margin-top: 16px;
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    color: var(--muted);
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 100px;
+    padding: 8px 16px;
+    box-shadow: 3px 3px 0 var(--ink);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    padding: 5px 12px;
-    border-radius: 6px;
-    margin-bottom: 28px;
-    letter-spacing: .3px;
+    font-size: 12px;
+    font-weight: 700;
   }
+  .chat-bubble .star { color: var(--yellow); }
 
-  .hero-tag .prompt { color: var(--accent2); }
+  .hero-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
 
   .hero h1 {
-    font-size: clamp(30px, 6vw, 64px);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -2px;
-    margin-bottom: 20px;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: clamp(30px, 4.6vw, 52px);
+    font-weight: 700;
+    line-height: 1.18;
+    margin-bottom: 22px;
   }
 
-  .hero h1 .accent { color: var(--accent); }
+  .hero-meta { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
 
-  .hero-desc {
-    font-size: 16px;
-    color: var(--muted);
-    max-width: 480px;
-    margin-bottom: 36px;
-    line-height: 1.75;
-  }
+  .hero-desc { font-size: 15px; color: var(--muted); line-height: 1.8; max-width: 520px; }
+  .hero-desc .kw { color: var(--blue); font-weight: 700; }
+  .hero-desc .kw2 { color: var(--orange); font-weight: 700; }
 
-  .hero-btns {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-  }
-
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
   .hero-btns a {
     text-decoration: none;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
-    font-weight: 600;
-    padding: 10px 20px;
-    border-radius: 8px;
-    transition: all .15s;
-    white-space: nowrap;
+    font-weight: 700;
+    padding: 12px 22px;
+    border-radius: 100px;
+    border: 2px solid var(--ink);
+    transition: transform .12s, box-shadow .12s;
+    box-shadow: 4px 4px 0 var(--ink);
   }
-
-  .btn-primary { background: var(--accent); color: #fff; }
-  .btn-primary:hover { opacity: .85; }
-
-  .btn-demo {
-    border: 1px solid rgba(57,208,182,.35);
-    color: var(--accent2);
-    background: rgba(57,208,182,.05);
-  }
-
-  .btn-demo:hover {
-    border-color: var(--accent2);
-    background: rgba(57,208,182,.1);
-  }
-
-  .btn-ghost { border: 1px solid var(--border2); color: var(--muted); }
-  .btn-ghost:hover { color: var(--text); background: var(--surface2); }
+  .hero-btns a:hover { transform: translate(-2px,-2px); box-shadow: 6px 6px 0 var(--ink); }
+  .btn-primary { background: var(--pink); color: #fff; }
+  .btn-demo { background: var(--blue); color: #fff; }
+  .btn-ghost { background: #fff; color: var(--ink); }
 
   /* STACK BAR */
   .stack-bar {
-    border-top: 1px solid var(--border);
-    padding: 18px 40px;
+    max-width: 1040px;
+    margin: 0 auto 20px;
+    padding: 0 40px;
     display: flex;
     gap: 8px;
     flex-wrap: wrap;
     align-items: center;
-    max-width: 860px;
-    margin: 0 auto;
   }
-
-  .stack-label {
-    font-family: 'JetBrains Mono', monospace;
-    color: var(--muted2);
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-right: 4px;
-  }
-
-  .chip {
-    background: transparent;
-    border: 1px solid var(--border);
-    color: var(--muted);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    padding: 3px 10px;
-    border-radius: 4px;
-  }
+  .stack-label { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 11px; color: var(--muted); margin-right: 4px; }
+  .chip { background: #fff; border: 2px solid var(--ink); font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 11px; padding: 4px 12px; border-radius: 100px; }
 
   /* SECTION */
-  .section {
-    max-width: 860px;
-    margin: 0 auto;
-    padding: 72px 40px;
-  }
+  .section { max-width: 1040px; margin: 0 auto; padding: 64px 40px 20px; }
 
-  .section-eyebrow {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    color: var(--accent);
-    margin-bottom: 10px;
-    letter-spacing: .3px;
-  }
-
-  .section h2 {
-    font-size: 26px;
-    font-weight: 700;
-    letter-spacing: -.8px;
-    margin-bottom: 36px;
-  }
+  .sec-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; flex-wrap: wrap; gap: 10px; }
+  .sec-title { font-family: 'Space Grotesk', sans-serif; font-size: 30px; font-weight: 700; margin: 14px 0 30px; }
+  .sec-divider { border: none; border-top: 2px solid var(--ink); margin-bottom: 0; }
 
   /* PROJECTS GRID */
-  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 
-  /* CARD */
   .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    overflow: hidden;
-    transition: border-color .2s, box-shadow .2s;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 22px 24px;
+    position: relative;
     display: flex;
     flex-direction: column;
+    transition: transform .15s, box-shadow .15s;
   }
-
-  .card:hover {
-    border-color: var(--border2);
-    box-shadow: 0 0 0 1px var(--border2), 0 8px 24px rgba(0,0,0,.4);
+  .card::before, .card::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    border-color: var(--accent, var(--pink));
+    pointer-events: none;
   }
+  .card::before { top: -2px; left: -2px; border-top: 3px solid var(--accent, var(--pink)); border-left: 3px solid var(--accent, var(--pink)); border-radius: 14px 0 0 0; }
+  .card::after { bottom: -2px; right: -2px; border-bottom: 3px solid var(--accent, var(--pink)); border-right: 3px solid var(--accent, var(--pink)); border-radius: 0 0 14px 0; }
+  .card:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--accent, var(--pink)); }
 
-  .card-body {
-    padding: 16px 18px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+  .card-stack-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: .5px; }
+  .card-num { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: var(--muted); background: var(--bg); border: 1px solid var(--line); padding: 3px 9px; border-radius: 100px; }
 
-  .card-header {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-  }
+  .card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; margin-bottom: 10px; }
 
-  .card-header h3 {
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: -.2px;
-  }
+  .card-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
 
-  .card-links { display: flex; gap: 10px; padding-top: 2px; }
+  .card p { font-size: 13px; color: var(--muted); line-height: 1.7; flex: 1; margin-bottom: 14px; }
 
-  .card-links a {
-    color: var(--muted2);
-    text-decoration: none;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    transition: color .15s;
-  }
-
-  .card-links a:hover { color: var(--accent); }
-
-  .card-body p {
-    font-size: 12px;
-    color: var(--muted);
-    line-height: 1.65;
-    flex: 1;
-  }
+  .card-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding-top: 14px; border-top: 1px solid var(--line); flex-wrap: wrap; }
 
   .tags { display: flex; gap: 5px; flex-wrap: wrap; }
+  .tag-item { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 10px; padding: 3px 9px; border-radius: 100px; border: 1.5px solid var(--ink); color: var(--ink); }
 
-  .tag-item {
+  .card-links { display: flex; gap: 8px; }
+  .card-links a {
+    text-decoration: none;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    padding: 2px 7px;
-    border-radius: 3px;
-    border: 1px solid var(--border);
-    color: var(--muted2);
+    font-weight: 700;
+    font-size: 11px;
+    color: #fff;
+    background: var(--accent, var(--pink));
+    padding: 7px 14px;
+    border-radius: 100px;
+    white-space: nowrap;
+    transition: transform .12s;
   }
-
-  /* PLATFORM BADGE */
-  .platform {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 9px;
-    padding: 2px 7px;
-    border-radius: 3px;
-    font-weight: 600;
-    letter-spacing: .5px;
-    text-transform: uppercase;
-    display: inline-block;
-    margin-bottom: 2px;
-  }
-
-  .android { background: rgba(57,208,182,.1); color: var(--accent2); border: 1px solid rgba(57,208,182,.2); }
-  .windows { background: rgba(249,115,22,.1); color: var(--accent); border: 1px solid rgba(249,115,22,.2); }
+  .card-links a:hover { transform: translate(-1px,-1px); }
 
   /* PRICING */
-  .pricing-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
-    margin-bottom: 16px;
-  }
+  .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 22px; }
 
   .price-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 24px 20px;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 26px 22px;
     position: relative;
-    transition: border-color .2s, box-shadow .2s;
     display: flex;
     flex-direction: column;
+    transition: transform .15s, box-shadow .15s;
   }
-
-  .price-card:hover {
-    border-color: var(--border2);
-    box-shadow: 0 0 0 1px var(--border2), 0 8px 24px rgba(0,0,0,.4);
+  .price-card::before, .price-card::after {
+    content: '';
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    pointer-events: none;
   }
-
-  .price-card.featured { border-color: var(--accent); background: rgba(249,115,22,.04); }
+  .price-card::before { top: -2px; left: -2px; border-top: 3px solid var(--accent, var(--blue)); border-left: 3px solid var(--accent, var(--blue)); border-radius: 14px 0 0 0; }
+  .price-card::after { bottom: -2px; right: -2px; border-bottom: 3px solid var(--accent, var(--blue)); border-right: 3px solid var(--accent, var(--blue)); border-radius: 0 0 14px 0; }
+  .price-card:hover { transform: translate(-2px,-2px); box-shadow: 5px 5px 0 var(--accent, var(--blue)); }
+  .price-card.featured { box-shadow: 5px 5px 0 var(--pink); }
 
   .price-popular {
     position: absolute;
-    top: -11px;
+    top: -14px;
     left: 50%;
     transform: translateX(-50%);
-    background: var(--accent);
-    color: #fff;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    font-weight: 700;
-    padding: 3px 12px;
-    border-radius: 20px;
     white-space: nowrap;
-    letter-spacing: .3px;
   }
 
-  .price-tier {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--muted2);
-    margin-bottom: 12px;
+  .rank-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--accent, var(--blue));
+    color: #fff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 14px;
   }
 
-  .price-amount {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    margin-bottom: 2px;
-  }
+  .price-tier { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 10px; }
+  .price-amount { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; margin-bottom: 2px; }
+  .price-period { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); margin-bottom: 18px; }
 
-  .price-period {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--muted2);
-    margin-bottom: 18px;
-  }
-
-  .price-feats {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    flex: 1;
-    margin-bottom: 20px;
-  }
-
-  .price-feats li {
-    font-size: 12px;
-    color: var(--muted);
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    line-height: 1.5;
-  }
-
-  .price-feats .ck { color: var(--accent2); flex-shrink: 0; font-size: 13px; margin-top: 1px; }
+  .price-feats { list-style: none; display: flex; flex-direction: column; gap: 9px; flex: 1; margin-bottom: 20px; }
+  .price-feats li { font-size: 13px; color: var(--muted); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+  .price-feats .ck { color: var(--green); flex-shrink: 0; font-size: 14px; margin-top: 1px; font-weight: 700; }
 
   .price-btn-card {
     display: block;
     text-align: center;
     text-decoration: none;
-    padding: 10px;
-    border-radius: 7px;
+    padding: 11px;
+    border-radius: 100px;
+    border: 2px solid var(--ink);
     font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 700;
-    letter-spacing: .3px;
-    transition: all .15s;
+    transition: transform .12s, box-shadow .12s;
   }
+  .price-btn-card:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--ink); }
+  .price-btn-card.ghost { background: #fff; color: var(--ink); }
+  .price-btn-card.fill { background: var(--accent, var(--pink)); color: #fff; }
 
-  .price-btn-card.ghost { border: 1px solid var(--border2); color: var(--muted); }
-  .price-btn-card.ghost:hover { border-color: var(--accent); color: var(--accent); }
-  .price-btn-card.fill { background: var(--accent); color: #fff; }
-  .price-btn-card.fill:hover { opacity: .85; }
-
-  /* STUDENT PRICING CALLOUT */
+  /* STUDENT BOX */
   .student-box {
-    background: var(--surface);
-    border: 1px solid rgba(57,208,182,.25);
-    border-radius: 10px;
-    padding: 20px 22px;
+    background: var(--card);
+    border: 2px solid var(--ink);
+    border-radius: 14px;
+    padding: 20px 24px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 24px;
+    box-shadow: 4px 4px 0 var(--green);
   }
-
   .student-box-left { flex: 1; }
-
-  .student-box-label {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    color: var(--accent2);
-    margin-bottom: 6px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .student-box-label::before {
-    content: '';
-    width: 5px;
-    height: 5px;
-    background: var(--accent2);
-    border-radius: 50%;
-  }
-
-  .student-box h3 {
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: -.2px;
-    margin-bottom: 4px;
-  }
-
-  .student-box p { font-size: 12px; color: var(--muted); line-height: 1.55; }
-
+  .student-box h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 700; margin-bottom: 4px; }
+  .student-box p { font-size: 13px; color: var(--muted); line-height: 1.55; }
   .student-box-right { text-align: right; flex-shrink: 0; }
-
-  .student-price {
-    font-size: 24px;
-    font-weight: 800;
-    letter-spacing: -1px;
-    color: var(--accent2);
-    margin-bottom: 2px;
-  }
-
-  .student-note {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 10px;
-    color: var(--muted2);
-    margin-bottom: 12px;
-  }
+  .student-price { font-family: 'Space Grotesk', sans-serif; font-size: 24px; font-weight: 700; color: var(--green); margin-bottom: 2px; }
+  .student-note { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-bottom: 12px; }
 
   @media (max-width: 640px) {
     .pricing-grid { grid-template-columns: 1fr; }
     .student-box { flex-direction: column; align-items: flex-start; }
     .student-box-right { text-align: left; width: 100%; }
-    .price-btn-card { font-size: 12px; }
   }
 
-  /* PENTEST NOTE */
+  /* PENTEST NOTE (disclaimer legal - tetap serius, tidak digamifikasi) */
   .pentest-note {
-    background: rgba(249,115,22,.06);
-    border: 1px solid rgba(249,115,22,.2);
-    border-radius: 8px;
-    padding: 12px 16px;
-    font-size: 12px;
-    color: var(--muted);
-    margin-bottom: 20px;
+    background: #fff6e0;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-size: 13px;
+    color: #5c4a1f;
+    margin-bottom: 24px;
     display: flex;
     gap: 10px;
     align-items: flex-start;
     line-height: 1.6;
   }
-  .pentest-note-mark {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    font-weight: 700;
-    color: var(--accent);
-    flex-shrink: 0;
-    margin-top: 1px;
-  }
+  .pentest-note-mark { font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #8a6a1f; flex-shrink: 0; }
 
   /* ANIMATIONS */
   @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(18px); }
+    from { opacity: 0; transform: translateY(16px); }
     to { opacity: 1; transform: translateY(0); }
   }
-  .hero-tag { animation: fadeUp .5s ease forwards; }
-  .hero h1 { animation: fadeUp .55s .1s ease both; }
-  .hero-desc { animation: fadeUp .55s .2s ease both; }
-  .hero-btns { animation: fadeUp .55s .3s ease both; }
-  .stack-bar { animation: fadeUp .55s .4s ease both; }
+  .hero-badges, .hero h1, .hero-meta, .hero-desc, .hero-btns { animation: fadeUp .5s ease both; }
+  .hero h1 { animation-delay: .05s; }
+  .hero-meta { animation-delay: .1s; }
+  .hero-desc { animation-delay: .15s; }
+  .hero-btns { animation-delay: .2s; }
 
-  .card, .price-card, .section-eyebrow, .section h2,
-  .student-box, .pentest-note {
+  .card, .price-card, .sec-title, .student-box, .pentest-note {
     opacity: 0;
     transform: translateY(14px);
-    transition: opacity .45s ease, transform .45s ease;
+    transition: opacity .4s ease, transform .4s ease;
   }
   .anim-visible { opacity: 1 !important; transform: translateY(0) !important; }
 
   @media (prefers-reduced-motion: reduce) {
-    .hero-tag, .hero h1, .hero-desc, .hero-btns, .stack-bar { animation: none; opacity: 1; transform: none; }
-    .card, .price-card, .section-eyebrow, .section h2, .student-box, .pentest-note {
-      opacity: 1; transform: none; transition: none;
-    }
+    .hero-badges, .hero h1, .hero-meta, .hero-desc, .hero-btns { animation: none; opacity: 1; transform: none; }
+    .card, .price-card, .sec-title, .student-box, .pentest-note { opacity: 1; transform: none; transition: none; }
   }
 
   /* WA FAB */
@@ -540,6 +432,7 @@
     right: 16px;
     background: #25d366;
     color: #fff;
+    border: 2px solid var(--ink);
     border-radius: 50px;
     padding: 12px 18px 12px 14px;
     display: flex;
@@ -547,12 +440,13 @@
     gap: 8px;
     text-decoration: none;
     font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
-    box-shadow: 0 4px 20px rgba(37,211,102,.45);
+    box-shadow: 4px 4px 0 var(--ink);
     z-index: 998;
-    transition: transform .2s, box-shadow .2s;
+    transition: transform .15s;
   }
-  .wa-fab:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(37,211,102,.6); }
+  .wa-fab:hover { transform: translate(-2px,-2px); }
   .wa-fab svg { flex-shrink: 0; }
   @media (max-width: 640px) {
     .wa-fab span { display: none; }
@@ -561,83 +455,99 @@
 
   /* FOOTER */
   footer {
-    border-top: 1px solid var(--border);
-    padding: 28px 40px;
+    border-top: 2px solid var(--ink);
+    padding: 26px 40px;
     text-align: center;
-    color: var(--muted2);
+    color: var(--muted);
     font-family: 'JetBrains Mono', monospace;
     font-size: 11px;
-    letter-spacing: .3px;
+    margin-top: 20px;
   }
-
-  footer a { color: var(--muted2); text-decoration: none; transition: color .15s; }
-  footer a:hover { color: var(--accent); }
+  footer a { color: var(--muted); text-decoration: none; }
+  footer a:hover { color: var(--pink); }
 
   /* MOBILE */
   @media (max-width: 640px) {
-    nav { padding: 0 16px; height: 48px; }
+    nav { padding: 0 16px; height: 54px; }
     .nav-text { display: none; }
     .nav-links { gap: 8px; }
+    .btn-nav, .btn-nav-outline { padding: 6px 13px; font-size: 11px; }
 
-    .btn-nav, .btn-nav-outline {
-      padding: 5px 11px;
-      font-size: 11px;
-    }
+    .hero-inner { grid-template-columns: 1fr; padding: 0 20px; }
+    .frame { margin: 24px 12px; padding-top: 40px; }
+    .hero h1 { font-size: 30px; }
 
-    .hero {
-      padding: 52px 20px 44px;
-    }
-
-    .hero h1 {
-      font-size: clamp(26px, 9vw, 44px);
-      letter-spacing: -1.5px;
-    }
-
-    .hero-desc { font-size: 14px; margin-bottom: 28px; }
-
-    .hero-btns { flex-direction: column; align-items: flex-start; gap: 8px; }
-
-    .hero-btns a {
-      font-size: 13px;
-      padding: 10px 18px;
-    }
-
-    .stack-bar { padding: 14px 20px; }
-    .section { padding: 48px 20px; }
+    .stack-bar { padding: 0 20px; }
+    .section { padding: 48px 20px 12px; }
     .projects { grid-template-columns: 1fr; }
-    footer { padding: 24px 20px; }
-  }
-
-  @media (max-width: 380px) {
-    .hero-btns a { width: 100%; text-align: center; }
+    footer { padding: 22px 20px; }
   }
 </style>
 </head>
 <body>
 
 <nav>
-  <div class="logo"><span class="br">[</span>kagenoire<span class="br">]</span></div>
+  <div class="logo"><span class="sq"></span>kagenoire<span class="dot">.</span></div>
   <div class="nav-links">
-    <a href="#projects" class="nav-text">projects</a>
-    <a href="#harga" class="nav-text">harga</a>
+    <a href="#projects" class="nav-text">QUEST LOG</a>
+    <a href="#harga" class="nav-text">GUILD BOARD</a>
     <a href="/demo" class="btn-nav-outline">demo</a>
     <a href="https://github.com/Kagenoire" target="_blank" class="btn-nav">github</a>
   </div>
 </nav>
 
 <section class="hero">
-  <div class="hero-tag"><span class="prompt">$</span> flutter dev --location=bandung</div>
-  <h1>Bikin app yang<br><span class="accent">beneran dipakai.</span></h1>
-  <p class="hero-desc">Developer fokus ke Flutter untuk Android dan desktop. Suka bikin tools yang menyelesaikan masalah nyata.</p>
-  <div class="hero-btns">
-    <a href="#projects" class="btn-primary">Lihat Project</a>
-    <a href="/demo" class="btn-demo">Demo Jasa Web</a>
-    <a href="mailto:kagenoire404@gmail.com" class="btn-ghost">Hubungi Saya</a>
+  <div class="frame">
+    <span class="tag tag-ink frame-tag-tl">KAGENOIRE // LANDING</span>
+    <span class="tag tag-yellow frame-tag-tr">FLUTTER &amp; WEB DEV</span>
+    <svg class="star-deco" style="top:-26px; right:-14px; width:20px; height:20px;" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9 16.5,13.5 18.5,21 12,16.5 5.5,21 7.5,13.5 2,9 9,9"/></svg>
+    <svg class="star-deco" style="bottom:-14px; left:-14px; width:14px; height:14px; color:var(--blue);" viewBox="0 0 24 24" fill="currentColor"><polygon points="12,2 15,9 22,9 16.5,13.5 18.5,21 12,16.5 5.5,21 7.5,13.5 2,9 9,9"/></svg>
+
+    <div class="hero-inner">
+      <div>
+        <div class="term-window">
+          <div class="term-bar"><span class="term-dot r"></span><span class="term-dot y"></span><span class="term-dot g"></span></div>
+          <div class="term-body">
+            <div><span class="c1">import</span> 'package:flutter/material.dart';</div>
+            <div>&nbsp;</div>
+            <div><span class="c2">void</span> main() => runApp(<span class="c3">KagenoireApp</span>());</div>
+            <div>&nbsp;</div>
+            <div><span class="c1">class</span> <span class="c3">KagenoireApp</span> {</div>
+            <div>&nbsp;&nbsp;status: <span class="c4">'shipping quests'</span>,</div>
+            <div>}</div>
+          </div>
+        </div>
+        <div class="chat-bubble"><span class="star">✦</span> こんにちは、世界！</div>
+      </div>
+
+      <div>
+        <div class="hero-badges">
+          <span class="tag tag-pink">KAGENOIRE // DEV</span>
+          <span class="tag tag-outline">開発者 • BANDUNG</span>
+        </div>
+        <h1>Bikin app yang <mark>beneran</mark> <mark class="m-pink">level up.</mark></h1>
+        <div class="hero-meta">
+          <span class="tag tag-outline">STACK: FLUTTER &amp; DART</span>
+          <span class="tag tag-green">RANK: S</span>
+        </div>
+        <p class="hero-desc">Halo! Saya developer di balik <span class="kw">Kagenoire</span>, fokus ke <span class="kw">Flutter</span> untuk Android dan desktop. Suka bikin tools yang menyelesaikan masalah nyata, bukan cuma <span class="kw2">demo</span> doang.</p>
+        <div class="hero-btns">
+          <a href="#projects" class="btn-primary">Lihat Quest Log</a>
+          <a href="/demo" class="btn-demo">Demo Jasa Web</a>
+          <a href="mailto:kagenoire404@gmail.com" class="btn-ghost">Hubungi Saya</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="frame-foot">
+      <span>001 // PORTFOLIO</span>
+      <span>BANDUNG, INDONESIA</span>
+    </div>
   </div>
 </section>
 
 <div class="stack-bar">
-  <span class="stack-label">stack</span>
+  <span class="stack-label">LOADOUT:</span>
   <div class="chip">Flutter</div>
   <div class="chip">Dart</div>
   <div class="chip">Android</div>
@@ -648,123 +558,145 @@
 </div>
 
 <section class="section" id="projects">
-  <div class="section-eyebrow">// portofolio</div>
-  <h2>Project yang dibuat</h2>
+  <div class="sec-head">
+    <span class="tag tag-ink">002 // QUEST LOG</span>
+    <span class="tag tag-pink">6 QUESTS SHIPPED</span>
+  </div>
+  <hr class="sec-divider">
+  <h2 class="sec-title">Quest Selesai</h2>
 
   <div class="projects">
 
-    <div class="card">
-      <div class="card-body">
-        <div class="platform android">Android</div>
-        <div class="card-header">
-          <h3>Digitech+</h3>
-          <div class="card-links">
-            <a href="https://github.com/Kagenoire/digitech-plus/releases/latest" target="_blank">apk</a>
-            <a href="https://github.com/Kagenoire/digitech-plus" target="_blank">repo</a>
-          </div>
-        </div>
-        <p>Companion app e-learning Universitas Teknologi Digital. Notifikasi otomatis tugas baru, deadline H-24 dan H-3, dan presensi dibuka.</p>
+    <div class="card" style="--accent: var(--pink);">
+      <div class="card-top">
+        <span class="card-stack-label">FLUTTER · WORKMANAGER</span>
+        <span class="card-num">01/06</span>
+      </div>
+      <h3>Digitech+</h3>
+      <div class="card-badges">
+        <span class="tag tag-ink">ANDROID APP</span>
+        <span class="tag tag-outline">★ OPEN SOURCE</span>
+      </div>
+      <p>Companion app e-learning Universitas Teknologi Digital. Notifikasi otomatis tugas baru, deadline H-24 dan H-3, dan presensi dibuka.</p>
+      <div class="card-foot">
         <div class="tags">
-          <span class="tag-item">Flutter</span>
-          <span class="tag-item">WorkManager</span>
-          <span class="tag-item">Web Scraping</span>
-          <span class="tag-item">Notifications</span>
+          <span class="tag-item">FLUTTER</span>
+          <span class="tag-item">SCRAPING</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Kagenoire/digitech-plus/releases/latest" target="_blank">APK</a>
+          <a href="https://github.com/Kagenoire/digitech-plus" target="_blank">SOURCE [->]</a>
         </div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-body">
-        <div class="platform android">Android</div>
-        <div class="card-header">
-          <h3>OmniBiz</h3>
-          <div class="card-links">
-            <a href="https://github.com/Kagenoire/omnibiz/releases/latest" target="_blank">apk</a>
-            <a href="https://github.com/Kagenoire/omnibiz" target="_blank">repo</a>
-          </div>
-        </div>
-        <p>Aplikasi pencatatan laba dan keuangan untuk UMKM. Multi usaha, laporan laba rugi otomatis, analitik visual, ekspor PDF/Excel. 100% offline.</p>
+    <div class="card" style="--accent: var(--blue);">
+      <div class="card-top">
+        <span class="card-stack-label">FLUTTER · SQLITE</span>
+        <span class="card-num">02/06</span>
+      </div>
+      <h3>OmniBiz</h3>
+      <div class="card-badges">
+        <span class="tag tag-ink">ANDROID APP</span>
+        <span class="tag tag-outline">★ OPEN SOURCE</span>
+      </div>
+      <p>Aplikasi pencatatan laba dan keuangan untuk UMKM. Multi usaha, laporan laba rugi otomatis, analitik visual, ekspor PDF/Excel. 100% offline.</p>
+      <div class="card-foot">
         <div class="tags">
-          <span class="tag-item">Flutter</span>
-          <span class="tag-item">SQLite</span>
-          <span class="tag-item">fl_chart</span>
-          <span class="tag-item">PDF Export</span>
+          <span class="tag-item">SQLITE</span>
+          <span class="tag-item">FL_CHART</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Kagenoire/omnibiz/releases/latest" target="_blank">APK</a>
+          <a href="https://github.com/Kagenoire/omnibiz" target="_blank">SOURCE [->]</a>
         </div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-body">
-        <div class="platform android">Android</div>
-        <div class="card-header">
-          <h3>BUMAGAWET</h3>
-          <div class="card-links">
-            <a href="https://github.com/Kagenoire/BUMAGAWET" target="_blank">repo</a>
-          </div>
-        </div>
-        <p>Aplikasi rekap penjualan untuk unit usaha organisasi. Kelola produk, transaksi, pengeluaran, dan laporan laba rugi bulanan, sinkron real-time via Firebase.</p>
+    <div class="card" style="--accent: var(--green);">
+      <div class="card-top">
+        <span class="card-stack-label">FLUTTER · FIREBASE</span>
+        <span class="card-num">03/06</span>
+      </div>
+      <h3>BUMAGAWET</h3>
+      <div class="card-badges">
+        <span class="tag tag-ink">ANDROID APP</span>
+        <span class="tag tag-outline">★ OPEN SOURCE</span>
+      </div>
+      <p>Aplikasi rekap penjualan untuk unit usaha organisasi. Kelola produk, transaksi, pengeluaran, dan laporan laba rugi bulanan, sinkron real-time via Firebase.</p>
+      <div class="card-foot">
         <div class="tags">
-          <span class="tag-item">Flutter</span>
-          <span class="tag-item">Firebase Auth</span>
-          <span class="tag-item">Firestore</span>
-          <span class="tag-item">Google Sign-In</span>
+          <span class="tag-item">FIRESTORE</span>
+          <span class="tag-item">AUTH</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Kagenoire/BUMAGAWET" target="_blank">SOURCE [->]</a>
         </div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-body">
-        <div class="platform android">Android</div>
-        <div class="card-header">
-          <h3>Fajar</h3>
-          <div class="card-links">
-            <a href="https://github.com/Kagenoire/fajar" target="_blank">repo</a>
-          </div>
-        </div>
-        <p>App self-discipline personal. Pantau kebiasaan harian: minum air, tidur tepat waktu, tahan jajan, konten bersih. Sistem XP dan level karakter.</p>
+    <div class="card" style="--accent: var(--orange);">
+      <div class="card-top">
+        <span class="card-stack-label">FLUTTER · ML KIT</span>
+        <span class="card-num">04/06</span>
+      </div>
+      <h3>Fajar</h3>
+      <div class="card-badges">
+        <span class="tag tag-ink">ANDROID APP</span>
+        <span class="tag tag-outline">★ OPEN SOURCE</span>
+      </div>
+      <p>App self-discipline personal. Pantau kebiasaan harian: minum air, tidur tepat waktu, tahan jajan, konten bersih. Sistem XP dan level karakter.</p>
+      <div class="card-foot">
         <div class="tags">
-          <span class="tag-item">Flutter</span>
-          <span class="tag-item">ML Kit</span>
-          <span class="tag-item">Accessibility</span>
-          <span class="tag-item">GoRouter</span>
+          <span class="tag-item">ML KIT</span>
+          <span class="tag-item">GOROUTER</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Kagenoire/fajar" target="_blank">SOURCE [->]</a>
         </div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-body">
-        <div class="platform windows">Windows</div>
-        <div class="card-header">
-          <h3>CYIN</h3>
-          <div class="card-links">
-            <a href="https://github.com/Kagenoire/cyin" target="_blank">repo</a>
-          </div>
-        </div>
-        <p>Desktop AI workspace untuk Windows. GUI custom untuk Claude CLI: file tree, chat streaming, dan preview browser built-in.</p>
+    <div class="card" style="--accent: var(--yellow);">
+      <div class="card-top">
+        <span class="card-stack-label">FLUTTER · RIVERPOD</span>
+        <span class="card-num">05/06</span>
+      </div>
+      <h3>CYIN</h3>
+      <div class="card-badges">
+        <span class="tag tag-ink">WINDOWS APP</span>
+        <span class="tag tag-outline">★ OPEN SOURCE</span>
+      </div>
+      <p>Desktop AI workspace untuk Windows. GUI custom untuk Claude CLI: file tree, chat streaming, dan preview browser built-in.</p>
+      <div class="card-foot">
         <div class="tags">
-          <span class="tag-item">Flutter Windows</span>
-          <span class="tag-item">Riverpod</span>
-          <span class="tag-item">WebView2</span>
-          <span class="tag-item">Stream JSON</span>
+          <span class="tag-item">WEBVIEW2</span>
+          <span class="tag-item">STREAM JSON</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Kagenoire/cyin" target="_blank">SOURCE [->]</a>
         </div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-body">
-        <div class="platform android">Android</div>
-        <div class="card-header">
-          <h3>My Daily Track</h3>
-          <div class="card-links">
-            <a href="https://github.com/Kagenoire/my-daily-track" target="_blank">repo</a>
-          </div>
-        </div>
-        <p>Aplikasi pelacak aktivitas dan kebiasaan harian. Catat progress tiap hari, visualisasi konsistensi, dan bangun rutinitas yang bertahan.</p>
+    <div class="card" style="--accent: var(--pink);">
+      <div class="card-top">
+        <span class="card-stack-label">FLUTTER · SQLITE</span>
+        <span class="card-num">06/06</span>
+      </div>
+      <h3>My Daily Track</h3>
+      <div class="card-badges">
+        <span class="tag tag-ink">ANDROID APP</span>
+        <span class="tag tag-outline">★ OPEN SOURCE</span>
+      </div>
+      <p>Aplikasi pelacak aktivitas dan kebiasaan harian. Catat progress tiap hari, visualisasi konsistensi, dan bangun rutinitas yang bertahan.</p>
+      <div class="card-foot">
         <div class="tags">
-          <span class="tag-item">Flutter</span>
-          <span class="tag-item">SQLite</span>
-          <span class="tag-item">fl_chart</span>
-          <span class="tag-item">Local Notifications</span>
+          <span class="tag-item">FL_CHART</span>
+          <span class="tag-item">NOTIFS</span>
+        </div>
+        <div class="card-links">
+          <a href="https://github.com/Kagenoire/my-daily-track" target="_blank">SOURCE [->]</a>
         </div>
       </div>
     </div>
@@ -773,12 +705,17 @@
 </section>
 
 <section class="section" id="harga">
-  <div class="section-eyebrow">// harga</div>
-  <h2>Jasa pembuatan aplikasi</h2>
+  <div class="sec-head">
+    <span class="tag tag-ink">003 // GUILD BOARD</span>
+    <span class="tag tag-blue">PILIH RANK-MU</span>
+  </div>
+  <hr class="sec-divider">
+  <h2 class="sec-title">Pilih Rank Quest-mu</h2>
 
   <div class="pricing-grid">
 
-    <div class="price-card">
+    <div class="price-card" style="--accent: var(--blue);">
+      <div class="rank-badge">C</div>
       <div class="price-tier">Starter</div>
       <div class="price-amount">Rp 1,2jt</div>
       <div class="price-period">sekali bayar</div>
@@ -793,8 +730,9 @@
       <a href="https://wa.me/6289519950372?text=Halo,+saya+mau+tanya+paket+Starter+app" class="price-btn-card ghost" target="_blank">Tanya via WA</a>
     </div>
 
-    <div class="price-card featured">
-      <div class="price-popular">Paling Populer</div>
+    <div class="price-card featured" style="--accent: var(--pink);">
+      <span class="price-popular tag tag-pink">★ PALING POPULER</span>
+      <div class="rank-badge">A</div>
       <div class="price-tier">Professional</div>
       <div class="price-amount">Rp 3jt</div>
       <div class="price-period">sekali bayar</div>
@@ -810,7 +748,8 @@
       <a href="https://wa.me/6289519950372?text=Halo,+saya+mau+tanya+paket+Professional+app" class="price-btn-card fill" target="_blank">Tanya via WA</a>
     </div>
 
-    <div class="price-card">
+    <div class="price-card" style="--accent: var(--orange);">
+      <div class="rank-badge">S</div>
       <div class="price-tier">Business</div>
       <div class="price-amount">Rp 6jt+</div>
       <div class="price-period">harga kustom</div>
@@ -829,21 +768,25 @@
 
   <div class="student-box">
     <div class="student-box-left">
-      <div class="student-box-label">Khusus Mahasiswa</div>
-      <h3>Paket Tugas & Skripsi</h3>
+      <span class="tag tag-green" style="margin-bottom:8px;">SIDE QUEST MAHASISWA</span>
+      <h3>Paket Tugas &amp; Skripsi</h3>
       <p>App sederhana untuk tugas akhir, skripsi, atau proyek mata kuliah. Tunjukkan KTM aktif saat order.</p>
     </div>
     <div class="student-box-right">
       <div class="student-price">Rp 600rb</div>
       <div class="student-note">3-5 screen · revisi 1x · 3-5 hari</div>
-      <a href="https://wa.me/6289519950372?text=Halo,+saya+mahasiswa+mau+tanya+paket+app+khusus+mahasiswa" class="price-btn-card ghost" target="_blank" style="display:inline-block; padding: 8px 16px;">Tanya via WA</a>
+      <a href="https://wa.me/6289519950372?text=Halo,+saya+mahasiswa+mau+tanya+paket+app+khusus+mahasiswa" class="price-btn-card ghost" target="_blank" style="display:inline-block; padding: 8px 18px;">Tanya via WA</a>
     </div>
   </div>
 </section>
 
 <section class="section" id="pentest">
-  <div class="section-eyebrow">// web security</div>
-  <h2>Jasa penetration testing</h2>
+  <div class="sec-head">
+    <span class="tag tag-ink">004 // DUNGEON RAID</span>
+    <span class="tag tag-orange">WEB SECURITY</span>
+  </div>
+  <hr class="sec-divider">
+  <h2 class="sec-title">Jasa Penetration Testing</h2>
 
   <div class="pentest-note">
     <span class="pentest-note-mark">!</span>
@@ -851,7 +794,8 @@
   </div>
 
   <div class="pricing-grid">
-    <div class="price-card">
+    <div class="price-card" style="--accent: var(--blue);">
+      <div class="rank-badge">C</div>
       <div class="price-tier">Basic</div>
       <div class="price-amount">Rp 300rb</div>
       <div class="price-period">per domain</div>
@@ -864,8 +808,9 @@
       <a href="https://wa.me/6289519950372?text=Halo,+saya+mau+tanya+paket+pentest+Basic" class="price-btn-card ghost" target="_blank">Tanya via WA</a>
     </div>
 
-    <div class="price-card featured">
-      <div class="price-popular">Paling Lengkap</div>
+    <div class="price-card featured" style="--accent: var(--pink);">
+      <span class="price-popular tag tag-pink">★ PALING LENGKAP</span>
+      <div class="rank-badge">A</div>
       <div class="price-tier">Standard</div>
       <div class="price-amount">Rp 750rb</div>
       <div class="price-period">per domain</div>
@@ -879,7 +824,8 @@
       <a href="https://wa.me/6289519950372?text=Halo,+saya+mau+tanya+paket+pentest+Standard" class="price-btn-card fill" target="_blank">Tanya via WA</a>
     </div>
 
-    <div class="price-card">
+    <div class="price-card" style="--accent: var(--orange);">
+      <div class="rank-badge">S</div>
       <div class="price-tier">Comprehensive</div>
       <div class="price-amount">Rp 1,5jt+</div>
       <div class="price-period">harga kustom</div>
@@ -896,14 +842,14 @@
 
   <div class="student-box">
     <div class="student-box-left">
-      <div class="student-box-label">Khusus Mahasiswa</div>
-      <h3>Tugas & Skripsi Keamanan Siber</h3>
+      <span class="tag tag-green" style="margin-bottom:8px;">SIDE QUEST MAHASISWA</span>
+      <h3>Tugas &amp; Skripsi Keamanan Siber</h3>
       <p>Pentest sederhana untuk kebutuhan akademik. Syarat: surat izin dari dosen atau pemilik sistem target.</p>
     </div>
     <div class="student-box-right">
       <div class="student-price">Rp 150rb</div>
       <div class="student-note">1 domain · black box · 1-2 hari</div>
-      <a href="https://wa.me/6289519950372?text=Halo,+saya+mahasiswa+mau+tanya+paket+pentest+akademik" class="price-btn-card ghost" target="_blank" style="display:inline-block; padding: 8px 16px;">Tanya via WA</a>
+      <a href="https://wa.me/6289519950372?text=Halo,+saya+mahasiswa+mau+tanya+paket+pentest+akademik" class="price-btn-card ghost" target="_blank" style="display:inline-block; padding: 8px 18px;">Tanya via WA</a>
     </div>
   </div>
 </section>
@@ -923,7 +869,7 @@
     const o = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { [...e.target.children].forEach((c,i) => setTimeout(() => c.classList.add('anim-visible'), i*80)); o.unobserve(e.target); } }); }, {threshold:.08});
     o.observe(p);
   });
-  document.querySelectorAll('.section-eyebrow, .section h2, .student-box, .pentest-note').forEach(el => {
+  document.querySelectorAll('.sec-title, .student-box, .pentest-note').forEach(el => {
     const o = new IntersectionObserver(es => { es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('anim-visible'); o.unobserve(e.target); } }); }, {threshold:.1});
     o.observe(el);
   });
