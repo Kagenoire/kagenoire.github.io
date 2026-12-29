@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Kafe Oyen</title>
+<meta name="description" content="Kafe Oyen, game cozy dari MeoByte Studio: dari lapak gorengan ke kafe kucing.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#3a1f13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kafe Oyen">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="ikon180.png">
+<link rel="icon" type="image/png" href="ikon192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+@font-face { font-family: Jersey; src: url(jersey15.ttf); font-display: block; }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #2a1a14; overscroll-behavior: none; position: fixed; inset: 0; width: 100%;
+	-webkit-user-select: none; user-select: none; -webkit-touch-callout: none; font-family: Jersey, sans-serif; color: #3a2733; }
+#canvas { display: block; position: absolute; inset: 0; touch-action: none; outline: none; }
+.penuh { position: fixed; inset: 0; }
+#awal { background: #a4622f url(papan.png) repeat; background-size: 123px 63px; image-rendering: pixelated; }
+#latar { position: absolute; inset: 0; background: url(latar.webp) center bottom / cover no-repeat; }
+#isi { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 6px;
+	padding: 0 20px max(10px, env(safe-area-inset-bottom)); text-align: center; }
+button { font-family: inherit; font-size: 30px; line-height: 1; color: #3a2733; background: none; border: 20px solid transparent; border-width: 14px 19px 15px;
+	border-image: url(ui_btn_orange.png) 20 26 20 26 fill stretch; image-rendering: pixelated; min-width: 210px; min-height: 54px; padding: 0 10px; cursor: pointer; }
+button.krem { border-image-source: url(ui_btn_cream.png); font-size: 24px; min-width: 150px; }
+button:active { transform: scale(.95); }
+.kecil { font-size: 20px; line-height: 1.1; color: #fff6e0; text-shadow: 0 2px 0 #3a1f13, 0 -1px 0 #3a1f13, 1px 0 0 #3a1f13, -1px 0 0 #3a1f13; margin: 0; }
+#bar { width: min(440px, 80vw); height: 26px; border: 4px solid #3a1f13; background: #5b3420; display: none; }
+#bar div { height: 100%; width: 0; background: linear-gradient(#ffc067 0 30%, #f08a35 30% 78%, #c8602a 78%); }
+.lapis { display: none; background: rgba(42, 26, 20, .82); align-items: center; justify-content: center; padding: 14px max(14px, env(safe-area-inset-right)) 14px max(14px, env(safe-area-inset-left)); z-index: 5; }
+.kartu { background: #fbf0d6; border: 5px solid #5a2f14; box-shadow: 0 0 0 4px #b9763a; padding: 16px 20px; width: min(560px, 100%); max-height: 100%; overflow: auto; text-align: center; }
+.kartu h2 { margin: 0 0 8px; font-size: 32px; font-weight: normal; color: #c8602a; line-height: 1; }
+.kartu p { margin: 0 0 12px; font-size: 23px; line-height: 1.15; }
+.kartu b { font-weight: normal; color: #c8602a; }
+.baris { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+#ketik { align-items: flex-start; }
+#ketik input, #ketik textarea { width: 100%; font-family: inherit; font-size: 26px; color: #3a2733; background: #fff; border: 4px solid #5a2f14; border-radius: 0; padding: 8px 12px; margin: 0 0 10px; outline: none;
+	-webkit-user-select: text; user-select: text; -webkit-appearance: none; appearance: none; resize: none; }
+#ketik .kartu { padding: 10px 14px; }
+#ketik button { min-height: 46px; min-width: 120px; font-size: 24px; }
+#putar { background: #2a1a14; color: #fff6e0; flex-direction: column; text-align: center; font-size: 27px; line-height: 1.15; gap: 18px; z-index: 6; }
+#putar i { display: block; width: 58px; height: 100px; border: 6px solid #fbf0d6; position: relative; animation: miring 2.4s steps(8) infinite; }
+#putar i::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 10px; height: 10px; margin-left: -5px; background: #f08a35; }
+@keyframes miring { 0%, 25% { transform: rotate(0) } 60%, 100% { transform: rotate(-90deg) } }
+@media (orientation: portrait) {
+	#latar { --t: min(60vh, 116vw); background-size: auto var(--t); background-position: center top; bottom: auto; height: var(--t); }
+	#isi { bottom: 13vh; bottom: 13dvh; gap: 14px; }
+	.main #putar { display: flex; }
+}
+/* layar miring: tombolnya pas di atas meja, nggak nutupin Oyen */
+@media (orientation: landscape) and (max-height: 620px) {
+	#isi { padding-bottom: 6px; }
+	#main { min-height: 50px; font-size: 28px; border-width: 12px 17px 13px; }
+	#ket { position: absolute; left: calc(50% + 124px); bottom: 16px; width: 170px; text-align: left; }
+	#bar { margin-bottom: 14px; }
+	#bar[style*="block"] ~ #ket { left: calc(50% + min(220px, 40vw) + 14px); width: auto; bottom: 18px; }
+}
+@media (hover: hover) and (pointer: fine) { .main #putar { display: none; } }
+</style>
+</head>
+<body>
+<canvas id="canvas" tabindex="0"></canvas>
+<div id="awal" class="penuh"><div id="latar"></div>
+	<div id="isi">
+		<div id="bar"><div></div></div>
+		<button id="main">Main</button>
+		<p class="kecil" id="ket">Sebentar...</p>
+	</div>
+</div>
+<div id="info" class="penuh lapis"><div class="kartu"><h2></h2><p></p><div class="baris"></div></div></div>
+<div id="ketik" class="penuh lapis"><form class="kartu" autocomplete="off"><div id="kotak"></div><div class="baris"><button type="button" class="krem" id="batal">Batal</button><button type="submit">Oke</button></div></form></div>
+<div id="putar" class="penuh lapis"><i></i><div>Miringin HP-mu ya.<br>Kalau nggak muter, matiin kunci rotasinya.</div></div>
+<script>
+const BERKAS = {"pck": ["isi-98c48f8d90.bin", "isi-fd058242f1.bin", "isi-91615aa818.bin", "isi-209bab0b6a.bin", "isi-8b483c0608.bin", "isi-74e200cb8a.bin"], "wasm": ["mesin-391bc2b7f4.bin"], "ukuran": {"index.pck": 68168028, "index.wasm": 32012415}, "mb": 78, "versi": "v0.12.3"};
+const $ = s => document.querySelector(s);
+const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const dariIkon = navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+const dalamApp = /FBAN|FBAV|Instagram|Barcelona|Line\/|TikTok|musical_ly/i.test(navigator.userAgent);
+
+/* ---------- berkas besar: dipecah biar muat di GitHub, disimpan di HP biar cuma sekali unduh ---------- */
+const GUDANG = 'kafe-oyen';
+let gudang = null;
+const bukaGudang = async () => { try { gudang = await caches.open(GUDANG); } catch (e) { gudang = null; } };
+async function ambil(nama) {
+	if (gudang) { try { const r = await gudang.match(nama); if (r) return r; } catch (e) {} }
+	for (let n = 0; ; n++) {
+		try {
+			const r = await asli(nama);
+			if (!r.ok) throw new Error('HTTP ' + r.status);
+			const isi = await r.blob();
+			if (gudang) { try { await gudang.put(nama, new Response(isi)); } catch (e) {} }
+			return new Response(isi);
+		} catch (e) { if (n >= 3) throw e; await new Promise(k => setTimeout(k, 900 * (n + 1))); }
+	}
+}
+function sambung(daftar) {
+	let i = 0, baca = null;
+	return new ReadableStream({ async pull(c) {
+		for (;;) {
+			if (!baca) { if (i >= daftar.length) { c.close(); return; } baca = (await ambil(daftar[i++])).body.getReader(); }
+			const { done, value } = await baca.read();
+			if (done) { baca = null; continue; }
+			c.enqueue(value); return;
+		}
+	} });
+}
+const asli = window.fetch.bind(window);
+window.fetch = (u, o) => {
+	const n = String(u && u.url || u).split('?')[0].split('/').pop();
+	if (n === 'index.pck') return Promise.resolve(new Response(sambung(BERKAS.pck), { headers: { 'Content-Type': 'application/octet-stream' } }));
+	if (n === 'index.wasm') return Promise.resolve(new Response(sambung(BERKAS.wasm).pipeThrough(new DecompressionStream('gzip')), { headers: { 'Content-Type': 'application/wasm' } }));
+	return asli(u, o);
+};
+async function sudahAda() {
+	if (!gudang) return false;
+	for (const n of [...BERKAS.pck, ...BERKAS.wasm]) if (!await gudang.match(n)) return false;
+	return true;
+}
+async function bersihkan() {
+	if (!gudang) return;
+	const pakai = new Set([...BERKAS.pck, ...BERKAS.wasm].map(n => new URL(n, location.href).href));
+	for (const k of await gudang.keys()) if (!pakai.has(k.url)) await gudang.delete(k);
+}
+
+/* ---------- kartu pesan ---------- */
+function kartu(judul, isi, tombol) {
+	$('#info h2').textContent = judul; $('#info p').innerHTML = isi; const b = $('#info .baris'); b.textContent = '';
+	for (const [t, krem, f] of tombol) { const e = document.createElement('button'); e.textContent = t; if (krem) e.className = 'krem'; e.onclick = () => { $('#info').style.display = 'none'; f && f(); }; b.append(e); }
+	$('#info').style.display = 'flex';
+}
+
+/* ---------- jembatan ke gamenya (scripts/web.gd) ---------- */
+window.oyen = {
+	ditinggal: null, selesai: null,
+	siap() { document.body.classList.add('main'); $('#awal').remove(); $('#canvas').focus(); },
+	tulis(teks, petunjuk, maks, jenis, banyak) {
+		const k = $('#kotak'); k.textContent = ''; const e = document.createElement(banyak ? 'textarea' : 'input');
+		if (banyak) e.rows = 3; else { e.type = jenis; e.enterKeyHint = 'done'; }
+		e.value = teks; e.placeholder = petunjuk; e.maxLength = maks; e.autocomplete = jenis === 'email' ? 'email' : jenis === 'password' ? 'current-password' : 'off'; e.autocapitalize = jenis === 'text' ? 'sentences' : 'none'; e.spellcheck = false;
+		k.append(e); $('#ketik').style.display = 'flex'; e.focus();
+		const tutup = jadi => { e.blur(); $('#ketik').style.display = 'none'; const v = e.value; k.textContent = ''; window.scrollTo(0, 0); $('#canvas').focus(); window.oyen.selesai(jadi, v); };
+		$('#batal').onclick = () => tutup(false);
+		$('#ketik form').onsubmit = ev => { ev.preventDefault(); tutup(true); };
+	}
+};
+const pergi = () => { if (window.oyen.ditinggal) window.oyen.ditinggal(); };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pergi(); });
+addEventListener('pagehide', pergi);
+document.addEventListener('gesturestart', e => e.preventDefault());
+document.addEventListener('contextmenu', e => { if (!e.target.closest('#ketik')) e.preventDefault(); });
+
+/* ---------- mulai ---------- */
+function gagal(e) {
+	console.error(e);
+	kartu('Gagal dimuat', 'Internetnya mungkin lagi putus. Coba muat ulang ya.<br><small>' + String(e && e.message || e).replace(/[<&]/g, ' ').slice(0, 160) + '</small>', [['Muat ulang', false, () => location.reload()]]);
+}
+async function mulai() {
+	$('#main').style.display = 'none'; $('#bar').style.display = 'block'; $('#ket').textContent = 'Manasin wajan...';
+	if (!iOS && matchMedia('(pointer: coarse)').matches && document.documentElement.requestFullscreen) {
+		document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {});
+	}
+	try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+	const isi = $('#bar div');
+	try {
+		const mesin = new Engine({ args: [], canvasResizePolicy: 2, executable: 'index', experimentalVK: false, focusCanvas: true, gdextensionLibs: [], fileSizes: BERKAS.ukuran });
+		await mesin.startGame({ canvas: $('#canvas'), onProgress(a, b) {
+			if (!b) return; const p = Math.min(1, a / b); isi.style.width = (p * 100) + '%'; $('#ket').textContent = p < 1 ? 'Dimuat ' + Math.floor(p * 100) + '%' : 'Bangunin Oyen...';
+		} });
+		bersihkan().catch(() => {});
+	} catch (e) { gagal(e); }
+}
+(async () => {
+	await bukaGudang();
+	const punya = await sudahAda();
+	$('#ket').textContent = punya ? BERKAS.versi : 'Unduh ' + BERKAS.mb + ' MB, cuma sekali di awal';
+	if (typeof DecompressionStream === 'undefined' || !window.WebAssembly || !document.createElement('canvas').getContext('webgl2')) {
+		kartu('HP-nya belum bisa', 'Kafe Oyen butuh ' + (iOS ? '<b>iOS 16.4</b> ke atas. Coba perbarui iOS-nya dulu.' : 'Chrome versi baru. Coba perbarui dulu ya.'), [['Oke', false]]);
+		$('#main').style.display = 'none'; return;
+	}
+	$('#main').onclick = () => {
+		if (dalamApp) return kartu('Buka di ' + (iOS ? 'Safari' : 'Chrome') + ' ya', 'Ini lagi kebuka di dalam aplikasi lain, simpanannya bisa hilang. Pencet titik tiga di pojok, terus pilih <b>Buka di browser</b>.', [['Main di sini aja', true, mulai]]);
+		if (iOS && !dariIkon && !punya) return kartu('Taruh di layar utama dulu', 'Pencet tombol <b>Bagikan</b> di Safari (kalau nggak ada, pencet titik tiga dulu), pilih <b>Tambah ke Layar Utama</b>, terus buka dari ikonnya. Layarnya jadi penuh dan simpananmu lebih awet.', [['Main di sini aja', true, mulai]]);
+		mulai();
+	};
+})();
+</script>
+<script src="index.js?v=0.12.3-c430d0"></script>
+</body>
+</html>

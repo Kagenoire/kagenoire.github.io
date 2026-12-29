@@ -1,0 +1,1 @@
+{"name": "Kafe Oyen", "short_name": "Kafe Oyen", "lang": "id", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#2a1a14", "theme_color": "#3a1f13", "icons": [{"src": "ikon192.png", "sizes": "192x192", "type": "image/png"}, {"src": "ikon512.png", "sizes": "512x512", "type": "image/png"}]}
