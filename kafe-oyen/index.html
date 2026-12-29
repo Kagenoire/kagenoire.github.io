@@ -5,7 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Kafe Oyen</title>
 <meta name="description" content="Kafe Oyen, game cozy dari MeoByte Studio: dari lapak gorengan ke kafe kucing.">
-<meta name="robots" content="noindex">
+<link rel="canonical" href="https://kagenoire.github.io/kafe-oyen/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MeoByte Studio">
+<meta property="og:locale" content="id_ID">
+<meta property="og:title" content="Kafe Oyen, main langsung di browser">
+<meta property="og:description" content="Dari lapak gorengan depan kos sampai jadi kafe kucing dua lantai, bareng Oyen. Gratis, gak usah install.">
+<meta property="og:url" content="https://kagenoire.github.io/kafe-oyen/">
+<meta property="og:image" content="https://kagenoire.github.io/kafe-oyen/pratinjau.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oyen si kucing oren, Raka, sama Rani di balik meja lapak">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kagenoire.github.io/kafe-oyen/pratinjau.jpg">
 <meta name="theme-color" content="#3a1f13">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -44,6 +57,11 @@ button:active { transform: scale(.95); }
 	-webkit-user-select: text; user-select: text; -webkit-appearance: none; appearance: none; resize: none; }
 #ketik .kartu { padding: 10px 14px; }
 #ketik button { min-height: 46px; min-width: 120px; font-size: 24px; }
+#pamer { z-index: 7; }
+#pamer .kartu { width: auto; max-width: 100%; display: flex; gap: 18px; align-items: center; justify-content: center; padding: 12px 18px; }
+#pamer img { display: block; height: min(78vh, 620px); height: min(78dvh, 620px); width: auto; border: 4px solid #5a2f14; -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; }
+#pamer .kol { display: flex; flex-direction: column; gap: 6px; max-width: 280px; }
+#pamer p { margin: 0 0 4px; }
 @media (orientation: landscape) { /* layar tidur: keyboardnya makan tempat, jadi kotak dan tombolnya sebaris */
 	#ketik .kartu { width: min(760px, 100%); display: flex; align-items: center; gap: 10px; }
 	#kotak { flex: 1; min-width: 0; }
@@ -88,10 +106,11 @@ button:active { transform: scale(.95); }
 </div>
 <button id="penuh" aria-label="Layar penuh"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="#5a2f14"><path d="M0 0h4v2H2v2H0zM6 0h4v4H8V2H6zM0 6h2v2h2v2H0zM8 6h2v4H6V8h2z"/></svg><span>Layar penuh</span></button>
 <div id="info" class="penuh lapis"><div class="kartu"><h2></h2><p></p><div class="baris"></div></div></div>
+<div id="pamer" class="penuh lapis"><div class="kartu"><img alt="Kartu kafemu"><div class="kol"><h2>Pamerin!</h2><p id="ketpamer"></p><button type="button" id="bagikan">Bagikan</button><button type="button" class="krem" id="simpangambar">Simpan gambar</button><button type="button" class="krem" id="tutuppamer">Tutup</button></div></div></div>
 <div id="ketik" class="penuh lapis"><form class="kartu" autocomplete="off" novalidate><div id="kotak"></div><div class="baris"><button type="button" class="krem" id="batal">Batal</button><button type="submit">Oke</button></div></form></div>
 <div id="putar" class="penuh lapis"><i></i><div>Miringin HP-mu ya.<br>Kalau nggak muter, matiin kunci rotasinya.</div></div>
 <script>
-const BERKAS = {"pck": ["isi-93181d9b7b.bin", "isi-bbd25b0caa.bin", "isi-70039aa216.bin", "isi-2b1f2166d7.bin", "isi-c6abe189da.bin", "isi-6b9ac720f8.bin", "isi-475061cbb2.bin"], "wasm": ["mesin-391bc2b7f4.bin"], "ukuran": {"index.pck": 68168348, "index.wasm": 32012415}, "mb": 78, "versi": "v0.12.4 web"};
+const BERKAS = {"pck": ["isi-2e99d4212b.bin", "isi-1f8ff4b9f4.bin", "isi-70039aa216.bin", "isi-2b1f2166d7.bin", "isi-c6abe189da.bin", "isi-6b9ac720f8.bin", "isi-e8df55e6c4.bin"], "wasm": ["mesin-391bc2b7f4.bin"], "ukuran": {"index.pck": 68224256, "index.wasm": 32012415}, "mb": 78, "versi": "v0.13.0 web"};
 const $ = s => document.querySelector(s);
 const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const dariIkon = navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
@@ -185,6 +204,20 @@ window.oyen = {
 		const tutup = jadi => { const v = e.value; $('#ketik').style.display = 'none'; e.blur(); k.textContent = ''; window.scrollTo(0, 0); $('#canvas').focus(); window.oyen.selesai(jadi, v); };
 		$('#batal').onclick = () => tutup(false);
 		$('#ketik form').onsubmit = ev => { ev.preventDefault(); tutup(true); };
+	},
+	/* kartu Pamerin: tombolnya tombol HTML asli, soalnya menu bagikan cuma boleh dibuka dari pencetan jari langsung */
+	pamer(b64, teks, situs) {
+		const b = Uint8Array.from(atob(b64), c => c.charCodeAt(0)), f = new File([b], 'kafe-oyen.png', { type: 'image/png' }), u = URL.createObjectURL(f);
+		const ket = $('#ketpamer'), bisa = !!(navigator.canShare && navigator.canShare({ files: [f] }));
+		$('#pamer img').src = u; ket.textContent = bisa ? 'Bagiin ke Threads, IG, atau grup.' : 'Simpan gambarnya, terus bagiin.';
+		$('#bagikan').textContent = bisa ? 'Bagikan' : 'Salin tulisan'; $('#pamer').style.display = 'flex';
+		const salin = async () => { try { await navigator.clipboard.writeText(teks); ket.textContent = 'Tulisannya udah kesalin.'; } catch (e) { ket.textContent = situs.replace('https://', ''); } };
+		$('#bagikan').onclick = async () => {
+			if (!bisa) return salin();
+			try { await navigator.share({ files: [f], text: teks }); } catch (e) { if (e && e.name !== 'AbortError') ket.textContent = 'Belum bisa dibagiin, simpan gambarnya aja ya.'; }
+		};
+		$('#simpangambar').onclick = () => { const a = document.createElement('a'); a.href = u; a.download = 'kafe-oyen.png'; a.click(); ket.textContent = iOS ? 'Kalau nggak kesimpen, tahan gambarnya, pilih Simpan.' : 'Gambarnya kesimpen di Unduhan.'; };
+		$('#tutuppamer').onclick = () => { $('#pamer').style.display = 'none'; $('#pamer img').removeAttribute('src'); setTimeout(() => URL.revokeObjectURL(u), 4000); $('#canvas').focus(); };
 	}
 };
 const pergi = () => { if (window.oyen.ditinggal) window.oyen.ditinggal(); };
@@ -193,7 +226,7 @@ document.addEventListener('visibilitychange', () => { if (document.visibilitySta
 setInterval(() => { if (document.visibilityState === 'visible') pergi(); }, 8000);
 addEventListener('pagehide', pergi);
 document.addEventListener('gesturestart', e => e.preventDefault());
-document.addEventListener('contextmenu', e => { if (!e.target.closest('#ketik')) e.preventDefault(); });
+document.addEventListener('contextmenu', e => { if (!e.target.closest('#ketik, #pamer img')) e.preventDefault(); });
 
 /* ---------- mulai ---------- */
 function gagal(e) {
@@ -228,6 +261,6 @@ async function mulai() {
 	};
 })();
 </script>
-<script src="index.js?v=0.12.4-c430d0"></script>
+<script src="index.js?v=0.13.0-c430d0"></script>
 </body>
 </html>
