@@ -43,6 +43,10 @@ button:active { transform: scale(.95); }
 	-webkit-user-select: text; user-select: text; -webkit-appearance: none; appearance: none; resize: none; }
 #ketik .kartu { padding: 10px 14px; }
 #ketik button { min-height: 46px; min-width: 120px; font-size: 24px; }
+#penuh { display: none; position: fixed; left: max(8px, env(safe-area-inset-left)); top: 8px; z-index: 4; min-width: 0; min-height: 44px; padding: 0 2px; font-size: 20px; border-width: 9px 12px 10px;
+	border-image-source: url(ui_btn_cream.png); align-items: center; gap: 7px; opacity: .94; }
+#penuh svg { width: 20px; height: 20px; display: block; }
+.main.bisa #penuh { display: flex; }
 #putar { background: #2a1a14; color: #fff6e0; flex-direction: column; text-align: center; font-size: 27px; line-height: 1.15; gap: 18px; z-index: 6; }
 #putar i { display: block; width: 58px; height: 100px; border: 6px solid #fbf0d6; position: relative; animation: miring 2.4s steps(8) infinite; }
 #putar i::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 10px; height: 10px; margin-left: -5px; background: #f08a35; }
@@ -72,6 +76,7 @@ button:active { transform: scale(.95); }
 		<p class="kecil" id="ket">Sebentar...</p>
 	</div>
 </div>
+<button id="penuh" aria-label="Layar penuh"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="#5a2f14"><path d="M0 0h4v2H2v2H0zM6 0h4v4H8V2H6zM0 6h2v2h2v2H0zM8 6h2v4H6V8h2z"/></svg><span>Layar penuh</span></button>
 <div id="info" class="penuh lapis"><div class="kartu"><h2></h2><p></p><div class="baris"></div></div></div>
 <div id="ketik" class="penuh lapis"><form class="kartu" autocomplete="off"><div id="kotak"></div><div class="baris"><button type="button" class="krem" id="batal">Batal</button><button type="submit">Oke</button></div></form></div>
 <div id="putar" class="penuh lapis"><i></i><div>Miringin HP-mu ya.<br>Kalau nggak muter, matiin kunci rotasinya.</div></div>
@@ -134,6 +139,25 @@ function kartu(judul, isi, tombol) {
 	$('#info').style.display = 'flex';
 }
 
+/* ---------- layar penuh: Android lewat tombol, iPhone cuma bisa dari ikon di layar utama ---------- */
+const bisaPenuh = !!document.documentElement.requestFullscreen && document.fullscreenEnabled !== false;
+function penuhkan() {
+	if (document.fullscreenElement || !bisaPenuh) return;
+	document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {});
+}
+function aturPenuh() {
+	const coba = !dariIkon && !document.fullscreenElement && (bisaPenuh || iOS);
+	document.body.classList.toggle('bisa', coba);
+	const sisa = (innerWidth - innerHeight * 16 / 9) / 2;          // lebar pinggir yang kosong dari tombol game
+	$('#penuh span').style.display = sisa > 146 ? '' : 'none';
+	$('#penuh').style.top = sisa > 62 ? '8px' : '42%';
+}
+$('#penuh').onclick = () => {
+	if (bisaPenuh) return penuhkan();
+	kartu('Biar layarnya penuh', 'Pencet <b>Bagikan</b> di Safari (kalau nggak ada, pencet titik tiga dulu), pilih <b>Tambah ke Layar Utama</b>, terus buka dari ikonnya.<br>Simpanan di sini nggak ikut pindah, jadi masuk <b>Akun</b> dulu di sini, habis itu masuk lagi di sana.', [['Oke', false]]);
+};
+document.addEventListener('fullscreenchange', aturPenuh); addEventListener('resize', aturPenuh); aturPenuh();
+
 /* ---------- jembatan ke gamenya (scripts/web.gd) ---------- */
 window.oyen = {
 	ditinggal: null, selesai: null,
@@ -161,9 +185,7 @@ function gagal(e) {
 }
 async function mulai() {
 	$('#main').style.display = 'none'; $('#bar').style.display = 'block'; $('#ket').textContent = 'Manasin wajan...';
-	if (!iOS && matchMedia('(pointer: coarse)').matches && document.documentElement.requestFullscreen) {
-		document.documentElement.requestFullscreen({ navigationUI: 'hide' }).then(() => screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape').catch(() => {})).catch(() => {});
-	}
+	if (matchMedia('(pointer: coarse)').matches) penuhkan();
 	try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 	const isi = $('#bar div');
 	try {
