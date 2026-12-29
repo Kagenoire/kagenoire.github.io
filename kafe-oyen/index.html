@@ -17,11 +17,12 @@
 <style>
 @font-face { font-family: Jersey; src: url(jersey15.ttf); font-display: block; }
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { margin: 0; height: 100%; overflow: hidden; background: #2a1a14; overscroll-behavior: none; position: fixed; inset: 0; width: 100%;
+html, body { margin: 0; height: 100%; overflow: hidden; background: #be7b3c; overscroll-behavior: none; position: fixed; inset: 0; width: 100%;
 	-webkit-user-select: none; user-select: none; -webkit-touch-callout: none; font-family: Jersey, sans-serif; color: #3a2733; }
+html.jalan, html.jalan body { background: #2a1a14; }
 #canvas { display: block; position: absolute; inset: 0; touch-action: none; outline: none; }
 .penuh { position: fixed; inset: 0; }
-#awal { background: #a4622f url(papan.png) repeat; background-size: 123px 63px; image-rendering: pixelated; }
+#awal { background: #be7b3c; }
 #latar { position: absolute; inset: 0; background: url(latar.webp) center bottom / cover no-repeat; }
 #isi { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; gap: 6px;
 	padding: 0 20px max(10px, env(safe-area-inset-bottom)); text-align: center; }
@@ -52,8 +53,10 @@ button:active { transform: scale(.95); }
 #putar i::after { content: ""; position: absolute; left: 50%; bottom: 5px; width: 10px; height: 10px; margin-left: -5px; background: #f08a35; }
 @keyframes miring { 0%, 25% { transform: rotate(0) } 60%, 100% { transform: rotate(-90deg) } }
 @media (orientation: portrait) {
-	#latar { --t: min(60vh, 116vw); background-size: auto var(--t); background-position: center top; bottom: auto; height: var(--t); }
-	#isi { bottom: 13vh; bottom: 13dvh; gap: 14px; }
+	/* gambarnya khusus layar tegak: 1200x2100 satuan, yang wajib kelihatan 800 satuan di tengah, mejanya di 850 */
+	#awal { --s: min(.125vw, .08vh); --s: min(.125vw, .08dvh); }
+	#latar { background: url(latar_tegak.webp) center top / auto calc(2100 * var(--s)) no-repeat; }
+	#isi { top: calc(960 * var(--s)); justify-content: center; gap: 14px; }
 	.main #putar { display: flex; }
 }
 /* layar miring: tombolnya pas di atas meja, nggak nutupin Oyen */
@@ -161,7 +164,7 @@ document.addEventListener('fullscreenchange', aturPenuh); addEventListener('resi
 /* ---------- jembatan ke gamenya (scripts/web.gd) ---------- */
 window.oyen = {
 	ditinggal: null, selesai: null,
-	siap() { document.body.classList.add('main'); $('#awal').remove(); $('#canvas').focus(); },
+	siap() { document.documentElement.classList.add('jalan'); document.body.classList.add('main'); $('#awal').remove(); $('#canvas').focus(); },
 	tulis(teks, petunjuk, maks, jenis, banyak) {
 		const k = $('#kotak'); k.textContent = ''; const e = document.createElement(banyak ? 'textarea' : 'input');
 		if (banyak) e.rows = 3; else { e.type = jenis; e.enterKeyHint = 'done'; }
