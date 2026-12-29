@@ -91,7 +91,7 @@ button:active { transform: scale(.95); }
 <div id="ketik" class="penuh lapis"><form class="kartu" autocomplete="off" novalidate><div id="kotak"></div><div class="baris"><button type="button" class="krem" id="batal">Batal</button><button type="submit">Oke</button></div></form></div>
 <div id="putar" class="penuh lapis"><i></i><div>Miringin HP-mu ya.<br>Kalau nggak muter, matiin kunci rotasinya.</div></div>
 <script>
-const BERKAS = {"pck": ["isi-e08ec9ad8a.bin", "isi-1f8ff4b9f4.bin", "isi-70039aa216.bin", "isi-2b1f2166d7.bin", "isi-c6abe189da.bin", "isi-6b9ac720f8.bin", "isi-0fb430b85f.bin"], "wasm": ["mesin-391bc2b7f4.bin"], "ukuran": {"index.pck": 68168124, "index.wasm": 32012415}, "mb": 78, "versi": "v0.12.3 web 4"};
+const BERKAS = {"pck": ["isi-93181d9b7b.bin", "isi-bbd25b0caa.bin", "isi-70039aa216.bin", "isi-2b1f2166d7.bin", "isi-c6abe189da.bin", "isi-6b9ac720f8.bin", "isi-475061cbb2.bin"], "wasm": ["mesin-391bc2b7f4.bin"], "ukuran": {"index.pck": 68168348, "index.wasm": 32012415}, "mb": 78, "versi": "v0.12.4 web"};
 const $ = s => document.querySelector(s);
 const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const dariIkon = navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
@@ -228,6 +228,6 @@ async function mulai() {
 	};
 })();
 </script>
-<script src="index.js?v=0.12.3-c430d0"></script>
+<script src="index.js?v=0.12.4-c430d0"></script>
 </body>
 </html>
