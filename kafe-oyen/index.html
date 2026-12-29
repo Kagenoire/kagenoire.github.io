@@ -44,6 +44,13 @@ button:active { transform: scale(.95); }
 	-webkit-user-select: text; user-select: text; -webkit-appearance: none; appearance: none; resize: none; }
 #ketik .kartu { padding: 10px 14px; }
 #ketik button { min-height: 46px; min-width: 120px; font-size: 24px; }
+@media (orientation: landscape) { /* layar tidur: keyboardnya makan tempat, jadi kotak dan tombolnya sebaris */
+	#ketik .kartu { width: min(760px, 100%); display: flex; align-items: center; gap: 10px; }
+	#kotak { flex: 1; min-width: 0; }
+	#ketik input, #ketik textarea { margin: 0; display: block; }
+	#ketik .baris { flex-wrap: nowrap; }
+	#ketik button { min-width: 96px; }
+}
 #penuh { display: none; position: fixed; left: max(8px, env(safe-area-inset-left)); top: 8px; z-index: 4; min-width: 0; min-height: 44px; padding: 0 2px; font-size: 20px; border-width: 9px 12px 10px;
 	border-image-source: url(ui_btn_cream.png); align-items: center; gap: 7px; opacity: .94; }
 #penuh svg { width: 20px; height: 20px; display: block; }
@@ -81,10 +88,10 @@ button:active { transform: scale(.95); }
 </div>
 <button id="penuh" aria-label="Layar penuh"><svg viewBox="0 0 10 10" shape-rendering="crispEdges" fill="#5a2f14"><path d="M0 0h4v2H2v2H0zM6 0h4v4H8V2H6zM0 6h2v2h2v2H0zM8 6h2v4H6V8h2z"/></svg><span>Layar penuh</span></button>
 <div id="info" class="penuh lapis"><div class="kartu"><h2></h2><p></p><div class="baris"></div></div></div>
-<div id="ketik" class="penuh lapis"><form class="kartu" autocomplete="off"><div id="kotak"></div><div class="baris"><button type="button" class="krem" id="batal">Batal</button><button type="submit">Oke</button></div></form></div>
+<div id="ketik" class="penuh lapis"><form class="kartu" autocomplete="off" novalidate><div id="kotak"></div><div class="baris"><button type="button" class="krem" id="batal">Batal</button><button type="submit">Oke</button></div></form></div>
 <div id="putar" class="penuh lapis"><i></i><div>Miringin HP-mu ya.<br>Kalau nggak muter, matiin kunci rotasinya.</div></div>
 <script>
-const BERKAS = {"pck": ["isi-e08ec9ad8a.bin", "isi-1f8ff4b9f4.bin", "isi-70039aa216.bin", "isi-2b1f2166d7.bin", "isi-c6abe189da.bin", "isi-6b9ac720f8.bin", "isi-0fb430b85f.bin"], "wasm": ["mesin-391bc2b7f4.bin"], "ukuran": {"index.pck": 68168124, "index.wasm": 32012415}, "mb": 78, "versi": "v0.12.3 web 2"};
+const BERKAS = {"pck": ["isi-e08ec9ad8a.bin", "isi-1f8ff4b9f4.bin", "isi-70039aa216.bin", "isi-2b1f2166d7.bin", "isi-c6abe189da.bin", "isi-6b9ac720f8.bin", "isi-0fb430b85f.bin"], "wasm": ["mesin-391bc2b7f4.bin"], "ukuran": {"index.pck": 68168124, "index.wasm": 32012415}, "mb": 78, "versi": "v0.12.3 web 3"};
 const $ = s => document.querySelector(s);
 const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const dariIkon = navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
@@ -162,15 +169,20 @@ $('#penuh').onclick = () => {
 document.addEventListener('fullscreenchange', aturPenuh); addEventListener('resize', aturPenuh); aturPenuh();
 
 /* ---------- jembatan ke gamenya (scripts/web.gd) ---------- */
+/* Godot punya kotak ketik tersembunyi (.ime) yang tiap 0,1 detik ngerebut keyboard, dan suka mindahin fokus ke canvas.
+   Selama kotak isian kita kebuka, dua duanya nggak boleh ngerebut. */
+const ketikan = () => $('#ketik').style.display === 'flex';
+function kunciFokus() { const c = $('#canvas'), f = c.focus.bind(c); c.focus = (...a) => { if (!ketikan()) f(...a); }; }
+function matikanIme() { const i = $('.ime'); if (i) { i.focus = () => {}; i.onblur = null; i.style.visibility = 'hidden'; } }
 window.oyen = {
 	ditinggal: null, selesai: null,
-	siap() { document.documentElement.classList.add('jalan'); document.body.classList.add('main'); $('#awal').remove(); $('#canvas').focus(); },
+	siap() { kunciFokus(); document.documentElement.classList.add('jalan'); document.body.classList.add('main'); $('#awal').remove(); $('#canvas').focus(); },
 	tulis(teks, petunjuk, maks, jenis, banyak) {
 		const k = $('#kotak'); k.textContent = ''; const e = document.createElement(banyak ? 'textarea' : 'input');
 		if (banyak) e.rows = 3; else { e.type = jenis; e.enterKeyHint = 'done'; }
 		e.value = teks; e.placeholder = petunjuk; e.maxLength = maks; e.autocomplete = jenis === 'email' ? 'email' : jenis === 'password' ? 'current-password' : 'off'; e.autocapitalize = jenis === 'text' ? 'sentences' : 'none'; e.spellcheck = false;
-		k.append(e); $('#ketik').style.display = 'flex'; e.focus();
-		const tutup = jadi => { e.blur(); $('#ketik').style.display = 'none'; const v = e.value; k.textContent = ''; window.scrollTo(0, 0); $('#canvas').focus(); window.oyen.selesai(jadi, v); };
+		matikanIme(); k.append(e); $('#ketik').style.display = 'flex'; e.focus();
+		const tutup = jadi => { const v = e.value; $('#ketik').style.display = 'none'; e.blur(); k.textContent = ''; window.scrollTo(0, 0); $('#canvas').focus(); window.oyen.selesai(jadi, v); };
 		$('#batal').onclick = () => tutup(false);
 		$('#ketik form').onsubmit = ev => { ev.preventDefault(); tutup(true); };
 	}
