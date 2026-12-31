@@ -53,6 +53,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.85rem/1.5 ui-monospace,mon
 <li>akun dan alamat email</li>
 <li>simpanan online</li>
 <li>nama dan angkamu di Peringkat</li>
+<li>kode teman, isi lapak yang dibagikan, daftar teman, permintaan, dan salam</li>
 <li>catatan topup dan barang yang belum masuk</li>
 <li>catatan kode yang sudah ditukar</li>
 <li>laporan bug dan laporan nama yang kamu kirim</li>
@@ -61,7 +62,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.85rem/1.5 ui-monospace,mon
 <ul>
 <li>Simpanan di HP atau browsermu. Itu hilang kalau gamenya dihapus atau data browsernya dibersihkan.</li>
 <li>Catatan pembayaran di Google Play atau Trakteer, karena disimpan oleh mereka.</li>
-<li>Nomor akun acak, hanya kalau akunnya pernah diblokir dari Peringkat.</li>
+<li>Nomor akun acak, hanya kalau akunnya pernah diblokir dari Peringkat dan Teman.</li>
 </ul></article><article data-b="en" lang="en" hidden><h1>Delete your Kafe Oyen account</h1>
 <p>Use this page to delete your account for the game Kafe Oyen by MeoByte Studio. You do not need to install the game again.</p>
 <h2 data-id="email">Email accounts</h2>
@@ -77,6 +78,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.85rem/1.5 ui-monospace,mon
 <li>your account and email address</li>
 <li>your online save</li>
 <li>your name and scores on the leaderboard</li>
+<li>your friend code, shared shop details, friend list, requests and greetings</li>
 <li>top-up records and items that have not arrived</li>
 <li>records of redeemed codes</li>
 <li>bug reports and name reports you sent</li>
@@ -85,7 +87,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.85rem/1.5 ui-monospace,mon
 <ul>
 <li>The saved game on your phone or in your browser. That goes when you delete the game or clear the browser's data.</li>
 <li>Payment records at Google Play or Trakteer, because they keep them.</li>
-<li>Your random account number, only if the account was ever blocked from the leaderboard.</li>
+<li>Your random account number, only if the account was ever blocked from the leaderboard and Teman.</li>
 </ul></article></main><script>
 (function(){
   var KUNCI="AIzaSyDaUHz9DRhvT4uGqHOy2ej_L8p8knrgeck",DATA="https://kafe-oyen-default-rtdb.asia-southeast1.firebasedatabase.app",AKUN='https://identitytoolkit.googleapis.com/v1/accounts:';
@@ -104,9 +106,16 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.85rem/1.5 ui-monospace,mon
       b.disabled=true;bilang(k.tunggu);var tok,u;
       minta(AKUN+'signInWithPassword?key='+KUNCI,'POST',{email:email,password:sandi,returnSecureToken:true}).then(function(r){
         tok=r.idToken;u=r.localId;
-        return minta(DATA+'/lapor.json?auth='+tok+'&orderBy=%22uid%22&equalTo=%22'+u+'%22','GET')
-      }).then(function(l){
-        var h={};['papan','simpan','pesanan','kiriman','tukar'].forEach(function(j){h[j+'/'+u]=null});Object.keys(l||{}).forEach(function(x){h['lapor/'+x]=null});
+        function cari(j,k){return minta(DATA+'/'+j+'.json?auth='+tok+'&orderBy=%22'+k+'%22&equalTo=%22'+u+'%22','GET')}
+        function lihat(j){return minta(DATA+'/'+j+'/'+u+'.json?auth='+tok,'GET')}
+        /* data Teman: dilewati kalau aturan server yang baru belum dipasang */
+        var teman=lihat('rumah').then(function(r){return Promise.all([r,lihat('teman'),cari('minta','dari'),cari('minta','ke'),cari('tamu','dari'),cari('tamu','ke')])},function(e){if(e.server)return [];throw e});
+        return Promise.all([cari('lapor','uid'),teman])
+      }).then(function(d){
+        var l=d[0],t=d[1],h={};['papan','simpan','pesanan','kiriman','tukar'].forEach(function(j){h[j+'/'+u]=null});Object.keys(l||{}).forEach(function(x){h['lapor/'+x]=null});
+        if(t[0]){h['rumah/'+u]=null;h['kode/'+t[0].kode]=null}
+        Object.keys(t[1]||{}).forEach(function(x){h['teman/'+u+'/'+x]=null;if(t[1][x]===true)h['teman/'+x+'/'+u]=null});
+        [['minta',2],['minta',3],['tamu',4],['tamu',5]].forEach(function(c){Object.keys(t[c[1]]||{}).forEach(function(x){h[c[0]+'/'+x]=null})});
         return minta(DATA+'/.json?auth='+tok,'PATCH',h)
       }).then(function(){return minta(AKUN+'delete?key='+KUNCI,'POST',{idToken:tok})}).then(function(){
         bilang(k.beres,'beres');i[0].value=i[1].value='';b.hidden=true
