@@ -57,7 +57,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.85rem/1.5 ui-monospace,mon
 <li><strong>Amankan Data (akun):</strong> alamat email, sandi, dan salinan simpanan permainanmu, termasuk nama pemain, nama lapak, dan nama kucing. Sandinya disimpan Google Firebase dalam bentuk teracak, jadi kami tidak bisa membacanya.</li>
 <li><strong>Peringkat:</strong> nomor akun acak, nama pemain, nama lapak, omzet, rekor, hari bermain, jenis tempat, dan waktu. Bisa dilihat semua orang. Hanya dikirim kalau kamu memencet Ikut.</li>
 <li><strong>Teman:</strong> nomor akun acak, kode teman, nama pemain, nama lapak, omzet, hari bermain, rating, menu dan harga, nama menu buatanmu, isi dan hiasan lapak, nama kucing, daftar temanmu, pemain yang kamu blokir, permintaan temenan, salam yang kamu titip, dan waktu. Hanya dikirim kalau kamu memencet Nyalain. Isi lapakmu bisa dilihat temanmu, atau semua pemain kalau kamu memilih Siapa aja. Salammu bisa dilihat pemain yang kamu datangi.</li>
-<li><strong>Topup di versi web dan APK:</strong> kode topup, barang yang dibeli, nama pemain, nama lapak, dan waktu.</li>
+<li><strong>Topup di versi web dan APK:</strong> kode topup, barang yang dibeli, harganya, nomor akun acak, dan waktu. Kalau bayarnya lewat Trakteer, nama pemain dan nama lapak juga.</li>
 <li><strong>Tukar kode:</strong> kode yang dipakai dan waktunya.</li>
 <li><strong>Lapor Bug dan laporkan nama:</strong> isi laporan, nama pemain, nama lapak, progres, versi game, tipe perangkat, versi sistem, ukuran layar, dan pesan error terakhir. Kalau kamu melaporkan nama, nama dan nomor akun acak pemain yang dilaporkan ikut dikirim.</li>
 </ul>
@@ -76,7 +76,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.85rem/1.5 ui-monospace,mon
 <li><strong>Google Firebase:</strong> akun dan database. Databasenya ada di Singapura, layanan akunnya bisa diproses di negara lain tempat Google beroperasi.</li>
 <li><strong>Cloudflare Pages:</strong> tempat versi web dan halaman ini. Alamat lamanya masih ada di GitHub Pages.</li>
 <li><strong>Google Play:</strong> pemasangan dan pembayaran di versi Google Play.</li>
-<li><strong>Trakteer:</strong> pembayaran di versi web dan APK. Kami menerima nama pendukung, jumlah, dan pesan yang kamu tulis di sana, juga emailmu kecuali kamu centang "Sembunyikan email dari Kreator".</li>
+<li><strong>Fansku:</strong> pembayaran QRIS di versi web dan APK. Yang kami kirim ke sana cuma nama barang, harga, dan kode topup. Nama dan emailmu tidak ikut. Aplikasi yang kamu pakai buat bayar punya aturannya sendiri.</li>
+<li><strong>Trakteer:</strong> cara bayar cadangan di versi web dan APK. Kami menerima nama pendukung, jumlah, dan pesan yang kamu tulis di sana, juga emailmu kecuali kamu centang "Sembunyikan email dari Kreator".</li>
 </ul>
 <p>Masing-masing punya kebijakan privasi sendiri. Selain itu, data hanya kami berikan kalau diwajibkan hukum.</p>
 <p>Pengelola MeoByte Studio bisa membuka data di server, dan hanya melakukannya untuk mengirim barang, memperbaiki masalah, memeriksa laporan, atau menjawab permintaanmu.</p>
@@ -87,7 +88,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.85rem/1.5 ui-monospace,mon
 <li>Data Teman: sampai kamu memencet Matiin fitur Teman atau menghapus akun. Permintaan dan salam juga hilang kalau pemain satunya menghapusnya.</li>
 <li>Laporan bug dan laporan nama: paling lama 12 bulan, atau sampai kamu menghapus akun.</li>
 <li>Kalau seorang pemain diblokir dari Peringkat dan Teman, nomor akun acaknya tetap disimpan supaya blokirnya berlaku.</li>
-<li>Catatan pembayaran di Google Play dan Trakteer mengikuti aturan mereka.</li>
+<li>Catatan pembayaran QRIS (kode, barang, harga, nomor akun acak): kami simpan buat pembukuan dan urusan keluhan, juga sesudah akunnya dihapus.</li>
+<li>Catatan pembayaran di Google Play, Fansku, dan Trakteer mengikuti aturan mereka.</li>
 </ul>
 <h2 id="aman">Keamanan</h2>
 <p>Data dikirim lewat sambungan terenkripsi (HTTPS). Aturan server membatasi setiap pemain hanya bisa membuka datanya sendiri dan yang memang dibagikan kepadanya lewat Peringkat atau Teman. Kalau terjadi kebocoran data pribadi, kami memberi tahu pemain yang terdampak dan lembaga yang berwenang paling lambat 3x24 jam sejak kami mengetahuinya.</p>
@@ -118,7 +120,7 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.85rem/1.5 ui-monospace,mon
 <li><strong>Amankan Data (account):</strong> your email address, password and a copy of your saved game, including the player, shop and cat names. Google Firebase stores the password in hashed form, so we cannot read it.</li>
 <li><strong>Leaderboard:</strong> random account number, player name, shop name, earnings, best day, days played, type of place and time. Everyone can see it. It is sent only if you tap Ikut (Join).</li>
 <li><strong>Teman (Friends):</strong> random account number, friend code, player name, shop name, earnings, days played, rating, menu and prices, the name of your signature menu item, what is in your shop and its decorations, cat names, your friend list, players you blocked, friend requests, greetings you leave and time. It is sent only if you tap Nyalain (Turn on). Your friends can see your shop, or all players if you choose Siapa aja (Anyone). The player you visit can see your greeting.</li>
-<li><strong>Top-ups in the web and APK versions:</strong> top-up code, item bought, player name, shop name and time.</li>
+<li><strong>Top-ups in the web and APK versions:</strong> top-up code, item bought, its price, a random account number and time. When you pay through Trakteer, also the player name and shop name.</li>
 <li><strong>Redeem codes:</strong> the code used and the time.</li>
 <li><strong>Bug reports and name reports:</strong> the report text, player name, shop name, progress, game version, device model, system version, screen size and the last error message. If you report a name, the reported player's name and random account number are sent too.</li>
 </ul>
@@ -137,7 +139,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.85rem/1.5 ui-monospace,mon
 <li><strong>Google Firebase:</strong> accounts and database. The database is in Singapore; account services may run in other countries where Google operates.</li>
 <li><strong>Cloudflare Pages:</strong> hosts the web version and this page. The old address is still on GitHub Pages.</li>
 <li><strong>Google Play:</strong> installs and payments in the Google Play version.</li>
-<li><strong>Trakteer:</strong> payments in the web and APK versions. We receive the supporter name, amount and message you write there, and your email unless you tick "Sembunyikan email dari Kreator" (hide email from creator).</li>
+<li><strong>Fansku:</strong> QRIS payments in the web and APK versions. We only send them the item name, price and top-up code, never your name or email. The app you pay with has its own rules.</li>
+<li><strong>Trakteer:</strong> the backup way to pay in the web and APK versions. We receive the supporter name, amount and message you write there, and your email unless you tick "Sembunyikan email dari Kreator" (hide email from creator).</li>
 </ul>
 <p>Each has its own privacy policy. Beyond this, we hand over data only if the law requires it.</p>
 <p>MeoByte Studio's operator can open data on the server, and does so only to deliver items, fix problems, check reports or answer your requests.</p>
@@ -148,7 +151,8 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:.85rem/1.5 ui-monospace,mon
 <li>Friends data: until you tap Matiin fitur Teman (Turn off Friends) or delete your account. Requests and greetings also go when the other player deletes them.</li>
 <li>Bug reports and name reports: up to 12 months, or until you delete your account.</li>
 <li>If a player is blocked from the leaderboard and Teman, their random account number is kept so that the block works.</li>
-<li>Payment records at Google Play and Trakteer follow their rules.</li>
+<li>QRIS payment records (code, item, price, random account number): we keep them for bookkeeping and complaints, also after the account is deleted.</li>
+<li>Payment records at Google Play, Fansku and Trakteer follow their rules.</li>
 </ul>
 <h2 data-id="aman">Security</h2>
 <p>Data is sent over an encrypted connection (HTTPS). Server rules limit each player to their own data and to what is shared with them through the leaderboard or Teman. If personal data is leaked, we will tell the affected players and the responsible authority within 3x24 hours of learning about it.</p>
