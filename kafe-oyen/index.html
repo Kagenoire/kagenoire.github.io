@@ -44,6 +44,8 @@ button { font-family: inherit; font-size: 30px; line-height: 1; color: #3a2733; 
 	border-image: url(ui_btn_orange.png) 20 26 20 26 fill stretch; image-rendering: pixelated; min-width: 210px; min-height: 54px; padding: 0 10px; cursor: pointer; }
 button.krem { border-image-source: url(ui_btn_cream.png); font-size: 24px; min-width: 150px; }
 button:active { transform: scale(.95); }
+#pasang { display: none; }
+#tombol { align-items: center; }
 .kecil { font-size: 20px; line-height: 1.1; color: #fff6e0; text-shadow: 0 2px 0 #3a1f13, 0 -1px 0 #3a1f13, 1px 0 0 #3a1f13, -1px 0 0 #3a1f13; margin: 0; }
 #bar { width: min(440px, 80vw); height: 26px; border: 4px solid #3a1f13; background: #5b3420; display: none; }
 #bar div { height: 100%; width: 0; background: linear-gradient(#ffc067 0 30%, #f08a35 30% 78%, #c8602a 78%); }
@@ -89,7 +91,9 @@ button:active { transform: scale(.95); }
 @media (orientation: landscape) and (max-height: 620px) {
 	#isi { padding-bottom: 6px; }
 	#main { min-height: 50px; font-size: 28px; border-width: 12px 17px 13px; }
+	#pasang { min-height: 46px; font-size: 22px; border-width: 11px 15px 12px; }
 	#ket { position: absolute; left: calc(50% + 124px); bottom: 16px; width: 170px; text-align: left; }
+	#isi.dua #ket { left: auto; right: calc(50% + 212px); text-align: right; }
 	#bar { margin-bottom: 14px; }
 	#bar[style*="block"] ~ #ket { left: calc(50% + min(220px, 40vw) + 14px); width: auto; bottom: 18px; }
 }
@@ -101,7 +105,7 @@ button:active { transform: scale(.95); }
 <div id="awal" class="penuh"><div id="latar"></div>
 	<div id="isi">
 		<div id="bar"><div></div></div>
-		<button id="main">Main</button>
+		<div class="baris" id="tombol"><button id="main">Main</button><button id="pasang" class="krem">Pasang di HP</button></div>
 		<p class="kecil" id="ket">Sebentar...</p>
 	</div>
 </div>
@@ -111,7 +115,7 @@ button:active { transform: scale(.95); }
 <div id="ketik" class="penuh lapis"><form class="kartu" autocomplete="off" novalidate><div id="kotak"></div><div class="baris"><button type="button" class="krem" id="batal">Batal</button><button type="submit">Oke</button></div></form></div>
 <div id="putar" class="penuh lapis"><i></i><div>Miringin HP-mu ya.<br>Kalau nggak muter, matiin kunci rotasinya.</div></div>
 <script>
-const BERKAS = {"pck": ["isi-e63d6a6af5.bin", "isi-839c07a8bc.bin", "isi-6b92bceabd.bin", "isi-0f4fe4d81f.bin", "isi-95ea300997.bin", "isi-7637f1b6bb.bin", "isi-946ddb7a2e.bin", "isi-ee469b5c9c.bin"], "wasm": ["mesin-391bc2b7f4.bin"], "ukuran": {"index.pck": 68541868, "index.wasm": 32012415}, "mb": 78, "versi": "v0.15.0 web"};
+const BERKAS = {"pck": ["isi-eeb7bde213.bin", "isi-b82c491649.bin", "isi-f44954ecc3.bin", "isi-8413bdf116.bin", "isi-a37cab951e.bin", "isi-02393a04a8.bin", "isi-aeac8770f6.bin", "isi-a7fe820157.bin"], "wasm": ["mesin-391bc2b7f4.bin"], "ukuran": {"index.pck": 69273768, "index.wasm": 32012415}, "mb": 79, "versi": "v0.16.0 web"};
 const $ = s => document.querySelector(s);
 const iOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 const dariIkon = navigator.standalone === true || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
@@ -169,6 +173,36 @@ function kartu(judul, isi, tombol) {
 	$('#info').style.display = 'flex';
 }
 
+/* ---------- pasang di layar utama ---------- */
+let ajakan = null;          // dari Chrome: kotak pasang yang bisa dibuka kapan aja
+function aturPasang() {
+	const ada = !dariIkon && !dalamApp && location.origin !== 'https://kagenoire.github.io' && (ajakan || iOS || /Android/.test(navigator.userAgent));
+	const b = $('#pasang'); if (b) { b.style.display = ada ? '' : 'none'; if (ada) b.style.display = 'inline-block'; $('#isi').classList.toggle('dua', !!ada); }
+	return !!ada;
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); ajakan = e; aturPasang(); });
+addEventListener('appinstalled', () => { ajakan = null; const b = $('#pasang'); if (b) { b.style.display = 'none'; $('#isi').classList.remove('dua'); } });
+async function pasang() {
+	if (ajakan) { const a = ajakan; ajakan = null; try { await a.prompt(); await a.userChoice; } catch (e) {} aturPasang(); return; }
+	if (iOS) return kartu('Pasang di iPhone', 'Pencet <b>Bagikan</b> di Safari (kalau nggak ada, pencet titik tiga dulu), pilih <b>Tambah ke Layar Utama</b>.<br>Di iPhone simpanannya kepisah. Kalau udah pernah main di sini, masuk <b>Akun</b> dulu, terus masuk lagi di ikonnya.', [['Oke', false]]);
+	kartu('Pasang di HP', 'Pencet titik tiga di pojok browser, terus pilih <b>Instal aplikasi</b> atau <b>Tambahkan ke layar utama</b>.<br>Simpananmu ikut, dan bisa dibuka tanpa internet.', [['Oke', false]]);
+}
+$('#pasang').onclick = pasang; aturPasang();
+
+/* ---------- kebuka tanpa internet ---------- */
+if ('serviceWorker' in navigator && (location.origin !== 'https://kagenoire.github.io' || dariIkon)) navigator.serviceWorker.register('sw.js').catch(e => console.warn('tanpa mode offline:', e && e.message));
+/* Dipanggil sesudah gamenya kebuka, jadi semua isi-*.bin udah lengkap di HP. Halaman yang disimpan harus sepasang dengan isi itu. */
+async function simpanKulit() {
+	if (!('serviceWorker' in navigator)) return;
+	const r = await asli('./', { cache: 'no-cache' }), teks = await r.clone().text();
+	if (!r.ok || ![...BERKAS.pck, ...BERKAS.wasm].every(n => teks.includes(n))) return;          // baru aja ada versi baru: tunggu dibuka lagi
+	const k = await caches.open('kafe-oyen-kulit'), akar = new URL('./', location.href).href, mesin = document.querySelector('script[src^="index.js"]').src;
+	const lain = [mesin, 'index.audio.worklet.js', 'index.audio.position.worklet.js', 'latar.webp', 'latar_tegak.webp', 'ui_btn_orange.png', 'ui_btn_cream.png', 'ikon180.png', 'ikon192.png', 'jersey15.ttf', 'manifest.json'].map(n => new URL(n, location.href).href);
+	await k.addAll(lain);
+	await k.put(akar, new Response(teks, { headers: { 'Content-Type': 'text/html; charset=utf-8' } }));
+	for (const q of await k.keys()) if (q.url !== akar && !lain.includes(q.url)) await k.delete(q);
+}
+
 /* ---------- layar penuh: Android lewat tombol, iPhone cuma bisa dari ikon di layar utama ---------- */
 const bisaPenuh = !!document.documentElement.requestFullscreen && document.fullscreenEnabled !== false;
 function penuhkan() {
@@ -195,8 +229,9 @@ const ketikan = () => $('#ketik').style.display === 'flex';
 function kunciFokus() { const c = $('#canvas'), f = c.focus.bind(c); c.focus = (...a) => { if (!ketikan()) f(...a); }; }
 function matikanIme() { const i = $('.ime'); if (i) { i.focus = () => {}; i.onblur = null; i.style.visibility = 'hidden'; } }
 window.oyen = {
-	ditinggal: null, selesai: null,
-	siap() { kunciFokus(); document.documentElement.classList.add('jalan'); document.body.classList.add('main'); $('#awal').remove(); $('#canvas').focus(); },
+	ditinggal: null, selesai: null, kembali: null,
+	bisaPasang: () => aturPasang(), pasang,
+	siap() { kunciFokus(); document.documentElement.classList.add('jalan'); document.body.classList.add('main'); $('#awal').remove(); $('#canvas').focus(); jagaKembali(); },
 	tulis(teks, petunjuk, maks, jenis, banyak) {
 		const k = $('#kotak'); k.textContent = ''; const e = document.createElement(banyak ? 'textarea' : 'input');
 		if (banyak) e.rows = 3; else { e.type = jenis; e.enterKeyHint = 'done'; }
@@ -221,6 +256,15 @@ window.oyen = {
 		$('#tutuppamer').onclick = () => { $('#pamer').style.display = 'none'; $('#pamer img').removeAttribute('src'); setTimeout(() => URL.revokeObjectURL(u), 4000); $('#canvas').focus(); };
 	}
 };
+/* tombol Kembali HP: nutup jendela di dalam game, bukan nutup halamannya. Pencet dua kali cepat buat beneran keluar. */
+let keluarAt = 0;
+function jagaKembali() {
+	history.pushState({ oyen: 1 }, '');
+	addEventListener('popstate', () => {
+		if (!window.oyen.kembali || Date.now() - keluarAt < 1500) { pergi(); history.back(); return; }
+		keluarAt = Date.now(); history.pushState({ oyen: 1 }, ''); window.oyen.kembali();
+	});
+}
 const pergi = () => { if (window.oyen.ditinggal) window.oyen.ditinggal(); };
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') pergi(); });
 /* waktu halaman dimuat ulang, simpanan terakhir nggak sempat ditulis browser. Jadi selama main disimpan tiap 8 detik. */
@@ -234,7 +278,7 @@ document.addEventListener('contextmenu', e => { if (!e.target.closest('#ketik, #
    belakang tanda # (bagian itu nggak pernah dikirim ke server). Yang main dari ikon di layar utama nggak dipindah: di iPhone
    alamat lain kebukanya di luar ikon, jadi simpanannya malah kepisah. */
 const RUMAH = 'https://kafeoyen.pages.dev/', LAMA = 'https://kagenoire.github.io';
-const BAWAAN = /^\/userfs\/(?:[^/]+\/)*(kafe_oyen_save\.json|toko\.cfg|setuju\.cfg|setelan\.cfg|akun\.cfg|papan\.cfg)$/;
+const BAWAAN = /^\/userfs\/(?:[^/]+\/)*(kafe_oyen_save\.json|toko\.cfg|setuju\.cfg|setelan\.cfg|akun\.cfg|papan\.cfg|teman\.cfg)$/;
 const namaBerkas = k => (k.match(BAWAAN) || [])[1];
 const janji = q => new Promise((r, j) => { q.onsuccess = () => r(q.result); q.onerror = () => j(q.error); });
 const lama = ms => new Promise((_, j) => setTimeout(() => j(new Error('kelamaan')), ms));
@@ -263,7 +307,7 @@ async function kemas() {
 	for (const [k, e] of Object.entries(isi)) {
 		const n = namaBerkas(k);
 		if (!e.contents) b[k] = [+e.timestamp, e.mode];          // folder
-		else if (n && !(email && (n === 'akun.cfg' || n === 'papan.cfg'))) b[k] = [+e.timestamp, e.mode, ke64(e.contents)];          // akun email nggak dititip, masuk lagi aja
+		else if (n && !(email && (n === 'akun.cfg' || n === 'papan.cfg' || n === 'teman.cfg'))) b[k] = [+e.timestamp, e.mode, ke64(e.contents)];          // akun email nggak dititip, masuk lagi aja
 	}
 	return ke64(await aliran(new TextEncoder().encode(JSON.stringify({ email, b })), new CompressionStream('gzip'))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
 }
@@ -312,7 +356,7 @@ function gagal(e) {
 	kartu('Gagal dimuat', 'Internetnya mungkin lagi putus. Coba muat ulang ya.<br><small>' + String(e && e.message || e).replace(/[<&]/g, ' ').slice(0, 160) + '</small>', [['Muat ulang', false, () => location.reload()]]);
 }
 async function mulai() {
-	$('#main').style.display = 'none'; $('#bar').style.display = 'block'; $('#ket').textContent = 'Manasin wajan...';
+	$('#tombol').style.display = 'none'; $('#isi').classList.remove('dua'); $('#bar').style.display = 'block'; $('#ket').textContent = navigator.onLine === false && !(await sudahAda()) ? 'Nyambungin internet dulu ya...' : 'Manasin wajan...';
 	if (matchMedia('(pointer: coarse)').matches) penuhkan();
 	try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
 	const isi = $('#bar div');
@@ -321,7 +365,7 @@ async function mulai() {
 		await mesin.startGame({ canvas: $('#canvas'), onProgress(a, b) {
 			if (!b) return; const p = Math.min(1, a / b); isi.style.width = (p * 100) + '%'; $('#ket').textContent = p < 1 ? 'Dimuat ' + Math.floor(p * 100) + '%' : 'Bangunin Oyen...';
 		} });
-		bersihkan().catch(() => {});
+		simpanKulit().then(bersihkan).catch(e => console.warn('belum kesimpan buat offline:', e && e.message));
 	} catch (e) { gagal(e); }
 }
 (async () => {
@@ -341,6 +385,6 @@ async function mulai() {
 	};
 })();
 </script>
-<script src="index.js?v=0.15.0-c430d0"></script>
+<script src="index.js?v=0.16.0-c430d0"></script>
 </body>
 </html>
